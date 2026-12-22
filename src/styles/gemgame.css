@@ -101,6 +101,7 @@ a:hover { color: var(--ink); }
 .table table { width: 100%; border-collapse: collapse; text-align: left; }
 .table caption { padding-bottom: 0.75rem; text-align: left; font-size: 0.95rem; color: var(--soft); }
 .table :is(th, td) { padding: 0.8rem 1.25rem 0.8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+@media (max-width: 40rem) { .table :is(th, td) { padding-right: 0.8rem; } }
 .table th { font-weight: 600; }
 .table td { color: var(--soft); }
 

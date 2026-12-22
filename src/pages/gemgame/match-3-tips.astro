@@ -1,0 +1,94 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import Shot from "../../components/gemgame/Shot.astro";
+import { SHOTS } from "../../data/gemgame";
+---
+
+<Guide
+  title="Match 3 Tips: 8 Habits That Win Hard Levels"
+  description="Match 3 tips and tricks that work in most swap puzzles: where to match first, when to save a special gem, which pairs to combine, and how to finish with moves left."
+  crumb="Match 3 tips"
+  heading="Match 3 tips for levels that keep beating you"
+  lead="These habits help in most games where you swap to match three. The numbers come from GemGame, the one I make."
+>
+  <h2>1. Read the goal before the board</h2>
+  <p>
+    The first match you spot is rarely the one you need. Check what the level wants, find where that is on the board,
+    and look for a move there first. A big blast in the wrong corner still costs a move.
+  </p>
+
+  <h2>2. Match low when nothing else stands out</h2>
+  <p>
+    A match near the bottom shifts every gem above it, which gives you more chances of a free chain. In GemGame each link
+    in the chain also scores more: ×1.5, then ×2, then ×2.5. Match high when you want to leave a setup below
+    undisturbed.
+  </p>
+
+  <h2>3. Look for fours before you take a three</h2>
+  <p>
+    Before you swap, check whether a fourth gem of that color is one step away. Two gems, a gap, then another gem is
+    the pattern to look for: fill the gap from above or below and you have four in a line.
+  </p>
+
+  <h2>4. Clear blockers from the edges in</h2>
+  <p>
+    Ice and chains shrink the space you can use, so early moves spent on them pay off for the rest of the level. Corners
+    are the hardest cells to reach because they have only two neighbors. Start on those while you still have moves.
+  </p>
+
+  <h2>5. Hold a special gem until it has a partner</h2>
+  <p>
+    Two special gems swapped together do far more than the same two set off separately. If the board isn’t about to beat
+    you, spend a move or two bringing them side by side.
+  </p>
+  <div class="table">
+    <table>
+      <caption>What each pair does in GemGame</caption>
+      <thead><tr><th scope="col">Swap</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Striped + striped</th><td>Clears the row and column through both gems</td></tr>
+        <tr><th scope="row">Striped + wrapped</th><td>Clears a row, a column and a 3×3 area</td></tr>
+        <tr><th scope="row">Wrapped + wrapped</th><td>Sets off two overlapping 5×5 blasts</td></tr>
+        <tr><th scope="row">Comet + striped</th><td>Sends a row-and-column blast to something your goal needs</td></tr>
+        <tr><th scope="row">Comet + wrapped</th><td>Sends a 3×3 blast to something your goal needs</td></tr>
+        <tr><th scope="row">Comet + comet</th><td>Hits up to three separate targets</td></tr>
+        <tr><th scope="row">Rainbow + striped</th><td>Every gem of that color clears a line</td></tr>
+        <tr><th scope="row">Rainbow + wrapped</th><td>Every gem of that color blasts a 3×3 area</td></tr>
+        <tr><th scope="row">Rainbow + comet</th><td>Clears that color, then hits up to three more targets</td></tr>
+        <tr><th scope="row">Rainbow + rainbow</th><td>Reaches the whole board</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <Shot
+    shot={SHOTS.specials}
+    alt="GemGame board with striped, wrapped, rainbow and comet gems in play"
+    caption="Several specials on one board. Before using any of them, check which two you can bring together."
+  />
+
+  <h2>6. Use the rainbow on the color in your way</h2>
+  <p>
+    A rainbow swapped with a plain gem clears that color everywhere. Pick the color your goal asks for. If it doesn’t
+    ask for one, pick the most common color on the board.
+  </p>
+
+  <h2>7. Count your last five moves</h2>
+  <p>
+    With five moves left, stop setting things up and work out what you can actually finish. This is the time to use
+    specials you’ve been saving. In GemGame, big chains can also charge Last Stand, which gives you three more moves
+    once per level if you run out with at least 70% of the goal done. It doesn’t work on boss levels.
+  </p>
+
+  <h2>8. Know when you’ve already won</h2>
+  <p>
+    Some games stop as soon as you meet the goal and others let you play on for points. GemGame lets you play on. Each
+    move you leave unused is worth 35 points, and three plain gems are worth 30, so keep going only if you can see
+    something bigger than a basic match.
+  </p>
+
+  <h2>If a level still won’t give</h2>
+  <p>
+    Starting layouts and falling gems play a part, so one loss doesn’t mean your plan was wrong. Try the same plan again
+    before you change it. To practice special gems without spending lives, open Jewel Lab in GemGame. The
+    <a href="/gemgame/how-to-play">how to play guide</a> covers what makes each one.
+  </p>
+</Guide>
