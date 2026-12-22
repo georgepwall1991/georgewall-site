@@ -101,6 +101,17 @@ function apply(raw: Record<string, Live>) {
     const live = data[b.dataset.nugetBar!.toLowerCase()];
     if (live) b.style.setProperty("--w", `${((live.downloads / max) * 100).toFixed(1)}%`);
   });
+
+  // Keep ranked lists (the download board) in live order.
+  const lists = new Set(bars.map((b) => b.closest("li")?.parentElement).filter(Boolean));
+  lists.forEach((list) => {
+    const rows = [...list!.children] as HTMLElement[];
+    const count = (row: HTMLElement) => {
+      const id = row.querySelector<HTMLElement>("[data-nuget-bar]")?.dataset.nugetBar;
+      return id ? data[id.toLowerCase()]?.downloads ?? 0 : 0;
+    };
+    rows.sort((a, b) => count(b) - count(a)).forEach((row) => list!.append(row));
+  });
 }
 
 if (document.querySelector("[data-nuget], [data-nuget-total], [data-nuget-total-k]")) {

@@ -187,7 +187,7 @@ const now = new Date();
               downloads
             </span>
           )}
-          {nuget && <span class="entry__metaitem">v{nuget.version}</span>}
+          {nuget && <span class="entry__metaitem" data-nuget-version={nuget.id}>v{nuget.version}</span>}
           {repo?.language && (
             <span class="entry__metaitem">
               <span
