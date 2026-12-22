@@ -1,12 +1,24 @@
 ---
 import { ARTICLES } from "../../data/writing";
 
+interface Props {
+  /** The /writing page has its own intro, so it shows the list alone. */
+  listOnly?: boolean;
+}
+const { listOnly = false } = Astro.props;
+
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 ---
 
-<section class="writing" id="writing" aria-labelledby="writing-title">
+<section
+  class:list={["writing", { "writing--list": listOnly }]}
+  id={listOnly ? undefined : "writing"}
+  aria-labelledby={listOnly ? undefined : "writing-title"}
+  aria-label={listOnly ? "Articles" : undefined}
+>
   <div class="wrap">
+    {!listOnly && (
     <header class="chapter reveal">
       <p class="chapter__no">05 — Writing</p>
       <h2 class="display chapter__title" id="writing-title">
@@ -17,6 +29,7 @@ const fmt = (iso: string) =>
         build to catch them earlier.
       </p>
     </header>
+    )}
 
     <ol class="notes">
       {
@@ -36,15 +49,25 @@ const fmt = (iso: string) =>
         ))
       }
     </ol>
-    <p class="writing__more reveal">
-      <a class="link link--on" href="/writing">All writing →</a>
-    </p>
+    {!listOnly && (
+      <p class="writing__more reveal">
+        <a class="link link--on" href="/writing">All writing →</a>
+      </p>
+    )}
   </div>
 </section>
 
 <style>
   .writing {
     padding-top: var(--section-gap);
+  }
+
+  .writing--list {
+    padding-top: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .writing--list .notes {
+    border-top: 0;
   }
 
   .notes {

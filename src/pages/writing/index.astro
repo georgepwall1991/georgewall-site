@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import WritingPreview from '../../components/WritingPreview.astro';
+import Writing from '../../components/ledger/Writing.astro';
 import Colophon from '../../components/Colophon.astro';
 import { ARTICLES } from '../../data/writing';
 ---
@@ -19,7 +19,7 @@ import { ARTICLES } from '../../data/writing';
       standfirst="Short write-ups on production problems, why tests miss them and what can be checked earlier with Roslyn."
       detail={`${ARTICLES.length} note${ARTICLES.length === 1 ? '' : 's'}`}
     />
-    <WritingPreview />
+    <Writing listOnly />
   </main>
   <Colophon />
 </Base>
