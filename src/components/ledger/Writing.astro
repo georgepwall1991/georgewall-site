@@ -1,12 +1,26 @@
 ---
 import { ARTICLES } from "../../data/writing";
 
+interface Props {
+  /** The /writing page has its own intro, so it shows the list alone. */
+  listOnly?: boolean;
+}
+const { listOnly = false } = Astro.props;
+
+const TitleTag = listOnly ? "h2" : "h3";
+
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 ---
 
-<section class="writing" id="writing" aria-labelledby="writing-title">
+<section
+  class:list={["writing", { "writing--list": listOnly }]}
+  id={listOnly ? undefined : "writing"}
+  aria-labelledby={listOnly ? undefined : "writing-title"}
+  aria-label={listOnly ? "Articles" : undefined}
+>
   <div class="wrap">
+    {!listOnly && (
     <header class="chapter reveal">
       <p class="chapter__no">05 — Writing</p>
       <h2 class="display chapter__title" id="writing-title">
@@ -17,6 +31,7 @@ const fmt = (iso: string) =>
         build to catch them earlier.
       </p>
     </header>
+    )}
 
     <ol class="notes">
       {
@@ -24,11 +39,11 @@ const fmt = (iso: string) =>
           <li class="reveal" style={`--reveal-delay:${i * 70}ms`}>
             <a class="note" href={`/writing/${a.slug}`}>
               <time class="note__date tnum" datetime={a.published}>{fmt(a.published)}</time>
-              <span class="note__main">
+              <div class="note__main">
                 <span class="note__kicker">{a.kicker}</span>
-                <span class="note__title">{a.title}</span>
+                <TitleTag class="note__title">{a.title}</TitleTag>
                 <span class="note__desc">{a.description}</span>
-              </span>
+              </div>
               <span class="note__time">{a.readingTime}</span>
               <span class="note__arrow" aria-hidden="true">→</span>
             </a>
@@ -36,15 +51,25 @@ const fmt = (iso: string) =>
         ))
       }
     </ol>
-    <p class="writing__more reveal">
-      <a class="link link--on" href="/writing">All writing →</a>
-    </p>
+    {!listOnly && (
+      <p class="writing__more reveal">
+        <a class="link link--on" href="/writing">All writing →</a>
+      </p>
+    )}
   </div>
 </section>
 
 <style>
   .writing {
     padding-top: var(--section-gap);
+  }
+
+  .writing--list {
+    padding-top: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .writing--list .notes {
+    border-top: 0;
   }
 
   .notes {
@@ -87,7 +112,11 @@ const fmt = (iso: string) =>
   .note:hover .note__desc,
   .note:hover .note__kicker,
   .note:hover .note__date,
-  .note:hover .note__time {
+  .note:hover .note__time,
+  .note:focus-visible .note__desc,
+  .note:focus-visible .note__kicker,
+  .note:focus-visible .note__date,
+  .note:focus-visible .note__time {
     color: color-mix(in srgb, var(--paper) 70%, transparent);
   }
 
@@ -119,6 +148,9 @@ const fmt = (iso: string) =>
   }
 
   .note__title {
+    margin: 0;
+    font-family: inherit;
+    color: inherit;
     font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
     font-weight: 600;
     letter-spacing: -0.045em;

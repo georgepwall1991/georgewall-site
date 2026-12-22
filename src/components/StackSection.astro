@@ -236,15 +236,13 @@ const RAIL = ['React/TS UI', 'ASP.NET API', 'Kafka events', 'SQL · Redis'];
     display: flex;
     flex-direction: column;
     background: var(--paper-raised);
-    border: 1.5px solid var(--ink);
+    border: 1px solid var(--rule-strong);
     border-radius: 10px;
-    box-shadow: 6px 7px 0 var(--ink);
     overflow: hidden;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    transition: border-color 0.25s ease;
   }
   .pane:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 9px 11px 0 var(--accent);
+    border-color: var(--ink);
   }
 
   /* The middle pane sits a beat higher for editorial rhythm. */

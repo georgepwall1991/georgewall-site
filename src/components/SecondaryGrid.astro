@@ -57,7 +57,7 @@ const { entries } = Astro.props;
   }
   .more__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: clamp(1rem, 2.5vw, 1.6rem);
   }
 
@@ -65,18 +65,17 @@ const { entries } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    padding: 1.6rem 1.5rem 1.4rem;
+    padding: 1.35rem 1.2rem 1.2rem;
     background: var(--paper-raised);
-    border: 1.5px solid var(--ink);
-    border-radius: 8px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 10px;
     text-decoration: none;
     color: var(--ink);
-    box-shadow: 6px 7px 0 var(--ink);
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    transition: border-color 0.25s ease, transform 0.3s var(--ease);
   }
   .card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 9px 11px 0 var(--accent);
+    border-color: var(--ink);
+    transform: translateY(-3px);
   }
   .more__grid .card:nth-child(2) {
     --reveal-delay: 90ms;
@@ -98,9 +97,9 @@ const { entries } = Astro.props;
   .card__title {
     font-variation-settings: 'wght' 660, 'wdth' 106;
     letter-spacing: -0.035em;
-    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    font-size: clamp(1.25rem, 1.5vw, 1.4rem);
     line-height: 1.02;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   .card__blurb {
     font-size: 0.92rem;

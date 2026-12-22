@@ -7,7 +7,7 @@
  */
 import { FEATURED, SECONDARY } from "../../data/featured";
 import type { NuGetPackage, PackageId } from "../../data/nuget";
-import { formatCount } from "../../lib/format";
+import { breakableName, formatCount } from "../../lib/format";
 
 interface Props {
   packages: Record<PackageId, NuGetPackage>;
@@ -86,7 +86,7 @@ const proofs = FEATURED.filter((f) => f.proof);
             <li class={`pos ${r.companion ? "pos--minor" : ""}`}>
               <span class="c-no tnum" aria-hidden="true" />
               <a class="pos__name" href={r.href} target="_blank" rel="noopener">
-                {r.title}
+                <span class="pos__label" set:html={breakableName(r.title)} />
                 <span class="pos__arrow" aria-hidden="true">↗</span>
               </a>
               <span class="c-kind">{r.kind}</span>
@@ -322,7 +322,7 @@ const proofs = FEATURED.filter((f) => f.proof);
     font-weight: 560;
     letter-spacing: -0.025em;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    min-width: 0;
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -338,6 +338,18 @@ const proofs = FEATURED.filter((f) => f.proof);
   .pos__name:hover .pos__arrow {
     color: var(--signal);
     transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 22.5rem) {
+    .positions__head, .pos { grid-template-columns: 1.6rem minmax(0, 1fr) 5.6rem; column-gap: 0.6rem; }
+    .pos__name { font-size: 0.94rem; display: block; align-content: center; }
+    .pos__arrow { margin-left: 0.3em; }
+    .pos--minor .pos__name { font-size: 0.86rem; }
+  }
+
+  .pos__label {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .pos--minor .pos__name {
