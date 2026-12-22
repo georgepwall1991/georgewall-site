@@ -1,0 +1,38 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL } from "../../data/gemgame";
+---
+
+<Guide
+  title="GemGame FAQ: Lives, Stars, Offline Play and Purchases"
+  description="Answers about GemGame for iPhone: whether it is free, how lives refill, what happens to your stars, moving to a new phone, restoring purchases and getting help."
+  crumb="FAQ"
+  heading="GemGame questions, answered"
+  lead="If yours isn’t here, the email address is at the bottom of the page."
+>
+  <h2>Getting the game</h2>
+  <dl class="faq">
+    <div><dt>Which devices does it run on?</dt><dd>iPhones with iOS 18 or later. There’s no Android version.</dd></div>
+    <div><dt>Is it free?</dt><dd>Yes, with no ads. Purchases are optional, and <a href="/gemgame/no-ads">this page lists them with prices</a>.</dd></div>
+    <div><dt>Which languages is it in?</dt><dd>The game is in English. This website has short introductions in other languages.</dd></div>
+    <div><dt>Do I need an account?</dt><dd>No. You can use Game Center for leaderboards if you like.</dd></div>
+  </dl>
+
+  <h2>Playing</h2>
+  <dl class="faq">
+    <div><dt>How do lives work?</dt><dd>You hold five. Starting a level uses one and winning gives it back. Lost lives refill one every 30 minutes.</dd></div>
+    <div><dt>Is there a timer?</dt><dd>Not in a level. You have a number of moves and as long as you like to use them.</dd></div>
+    <div><dt>How do I get the second and third stars?</dt><dd>Score more. Chains and special gem combinations are the quickest way, and <a href="/gemgame/how-to-play">the guide explains both</a>.</dd></div>
+    <div><dt>Does spending stars on the garden change my level scores?</dt><dd>No. Spending only lowers the stars you have left for the garden. Each level keeps its best rating, and replaying one adds stars only when you beat that rating.</dd></div>
+    <div><dt>Can I play without Wi-Fi?</dt><dd>Yes, for the campaign, the garden and Jewel Lab. <a href="/gemgame/offline">Here’s what does need a connection</a>.</dd></div>
+    <div><dt>Can I play with VoiceOver?</dt><dd>Yes. <a href="/gemgame/voiceover">The VoiceOver guide</a> covers your first swap, rotors and hints.</dd></div>
+  </dl>
+
+  <h2>Purchases and progress</h2>
+  <dl class="faq">
+    <div><dt>What’s in the Complete Collection?</dt><dd>Five premium reward tracks and 50 Hard Mode puzzles, bought once and kept. You earn the rewards by playing.</dd></div>
+    <div><dt>I already bought a chapter pass or Hard Mode. Do I pay again?</dt><dd>No. Use Restore Purchases, online and signed in with the Apple account you bought it with. Coin packs on their own don’t count.</dd></div>
+    <div><dt>Will my progress move to a new phone?</dt><dd>Progress is stored on the phone itself. Restore Purchases brings back what you bought, not your levels, so don’t delete the app if you want to keep your save.</dd></div>
+    <div><dt>How do I get help?</dt><dd>Email <a href={`mailto:${GEMGAME_EMAIL}`}>{GEMGAME_EMAIL}</a> with your GemGame version and iPhone model.</dd></div>
+  </dl>
+</Guide>

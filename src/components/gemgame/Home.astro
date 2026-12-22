@@ -1,0 +1,102 @@
+---
+/** The GemGame landing page, rendered once per language. */
+import GemGame from "../../layouts/GemGame.astro";
+import Shot from "./Shot.astro";
+import StoreLink from "./StoreLink.astro";
+import { GUIDES, SHOTS, homeAlternates, type HomeCopy } from "../../data/gemgame";
+interface Props {
+  copy: HomeCopy;
+}
+const { copy: c } = Astro.props;
+---
+
+<GemGame title={c.title} description={c.description} copy={c} alternates={homeAlternates()}>
+  <section class="hero">
+    <div class="hero__copy">
+      <h1>{c.h1[0]} <em>{c.h1[1]}</em></h1>
+      <p class="lead">{c.lead}</p>
+      <StoreLink label={c.cta} terms={c.terms} />
+    </div>
+    <Shot shot={SHOTS.cascade} alt={c.match.alt} eager />
+  </section>
+
+  <section class="band">
+    <div class="prose">
+      <h2>{c.match.h}</h2>
+      {c.match.p.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="band split split--two">
+    <div class="prose">
+      <h2>{c.garden.h}</h2>
+      {c.garden.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pair">
+      <Shot shot={SHOTS.gardenBefore} alt={c.garden.altBefore} caption={c.garden.before} />
+      <Shot shot={SHOTS.gardenAfter} alt={c.garden.altAfter} caption={c.garden.after} />
+    </div>
+  </section>
+
+  <section class="band split split--two split--flip">
+    <div class="prose">
+      <h2>{c.worlds.h}</h2>
+      {c.worlds.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="pair">
+      <Shot shot={SHOTS.worlds} alt={c.worlds.altWorlds} />
+      <Shot shot={SHOTS.guardian} alt={c.worlds.altGuardian} />
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>{c.modes.h}</h2>
+    <dl class="modes">
+      {
+        c.modes.items.map(([name, text]) => (
+          <div>
+            <dt lang={c.slug ? "en" : undefined}>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="band columns">
+    <div class="prose">
+      <h2>{c.free.h}</h2>
+      {c.free.p.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="prose">
+      <h2>{c.voiceover.h}</h2>
+      {c.voiceover.p.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>{c.faq.h}</h2>
+    <dl class="faq">
+      {
+        c.faq.items.map(([q, a]) => (
+          <div>
+            <dt>{q}</dt>
+            <dd>{a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="band">
+    <h2>{c.guides}{c.guidesNote && <span class="note"> ({c.guidesNote})</span>}</h2>
+    <ul class="guides" lang={c.slug ? "en" : undefined}>
+      {GUIDES.map((g) => <li><a href={g.path}>{g.label}</a></li>)}
+    </ul>
+  </section>
+
+  <section class="close">
+    <h2>{c.close}</h2>
+    <StoreLink label={c.cta} terms={c.terms} />
+  </section>
+</GemGame>

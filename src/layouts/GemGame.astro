@@ -1,0 +1,161 @@
+---
+/**
+ * Shell for the GemGame product pages. Separate from Base.astro: these pages
+ * have their own look, and the translated ones need their own <html lang>.
+ */
+import "@fontsource-variable/geist/wght.css";
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import "../styles/gemgame.css";
+import Analytics from "@vercel/analytics/astro";
+import {
+  GEMGAME_NAME,
+  GEMGAME_OG,
+  GEMGAME_POLICIES,
+  GEMGAME_SITE,
+  GUIDES,
+  HOMES,
+  gameSchema,
+  homePath,
+  type HomeCopy,
+} from "../data/gemgame";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Strings for the header and footer; English unless a translation is passed. */
+  copy?: HomeCopy;
+  alternates?: { lang: string; href: string }[];
+  /** Breadcrumb name for a guide. Leave out on landing pages. */
+  crumb?: string;
+}
+
+const { title, description, copy = HOMES[0], alternates = [], crumb } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, ""), GEMGAME_SITE).href;
+const here = Astro.url.pathname.replace(/\/$/, "");
+const image = GEMGAME_SITE + GEMGAME_OG;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Person", "@id": `${GEMGAME_SITE}/#person`, name: "George Wall", url: GEMGAME_SITE },
+    gameSchema(HOMES[0].description),
+    {
+      "@type": "WebPage",
+      "@id": canonical,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: copy.lang,
+      about: { "@id": `${GEMGAME_SITE}/gemgame#game` },
+      primaryImageOfPage: image,
+    },
+    ...(crumb
+      ? [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "GemGame", item: `${GEMGAME_SITE}/gemgame` },
+              { "@type": "ListItem", position: 2, name: crumb, item: canonical },
+            ],
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang={copy.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <meta name="apple-itunes-app" content="app-id=6761720994" />
+    <meta name="theme-color" content="#0b1424" />
+    <link rel="icon" type="image/webp" href="/apps/gemgame/icon.webp" />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-600.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GemGame" />
+    <meta property="og:locale" content={copy.ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${GEMGAME_NAME}. A jewel board beside a restored conservatory.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy.skip}</a>
+    <header class="top">
+      <a class="brand" href={homePath(copy)}>
+        <img src="/apps/gemgame/icon.webp" width="36" height="36" alt="" />
+        GemGame
+      </a>
+      <nav aria-label={copy.guides}>
+        <ul>
+          {
+            GUIDES.map((g) => (
+              <li>
+                <a
+                  href={g.path}
+                  hreflang={copy.slug ? "en" : undefined}
+                  lang={copy.slug ? "en" : undefined}
+                  aria-current={g.path === here ? "page" : undefined}
+                >
+                  {g.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="foot">
+      <nav aria-label={copy.languages}>
+        <h2>{copy.languages}</h2>
+        <ul>
+          {
+            HOMES.map((h) => (
+              <li>
+                <a
+                  href={homePath(h)}
+                  lang={h.lang}
+                  hreflang={h.lang}
+                  aria-current={homePath(h) === here ? "page" : undefined}
+                >
+                  {h.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="GemGame">
+        <h2>GemGame</h2>
+        <ul>
+          <li><a href="/gemgame/press" lang={copy.slug ? "en" : undefined}>Press kit</a></li>
+          <li><a href={`${GEMGAME_POLICIES}/support/`}>{copy.support}</a></li>
+          <li><a href={`${GEMGAME_POLICIES}/privacy/`}>{copy.privacy}</a></li>
+          <li><a href="/">George Wall</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <Analytics />
+  </body>
+</html>

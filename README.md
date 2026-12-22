@@ -100,3 +100,10 @@ free SSL certificate and the site is live on `https://georgewall.uk`.
 If you keep any records proxied elsewhere on the zone, set **SSL/TLS → Overview →
 Full (strict)**. For the grey-clouded Vercel records this setting is bypassed, so
 either way is fine.
+
+## GemGame pages
+
+`/gemgame` is the product site for my iPhone game: one landing page per language and a set of English guides. Landing
+copy for every language lives in `src/data/gemgame.ts`; guides are in `src/pages/gemgame/`. When either changes, bump
+`GEMGAME_LAST_MODIFIED` in `astro.config.mjs`. `node scripts/make-gemgame-og.mjs` redraws the social card. Support,
+privacy and terms are still on the older GitHub Pages site because App Store Connect links to them there.

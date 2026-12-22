@@ -1,0 +1,13 @@
+---
+import { GEMGAME_STORE, HOMES } from "../../data/gemgame";
+interface Props {
+  label?: string;
+  terms?: string;
+}
+const { label = HOMES[0].cta, terms = HOMES[0].terms } = Astro.props;
+---
+
+<div class="get">
+  <a class="get__button" href={GEMGAME_STORE}>{label}</a>
+  <p class="get__terms">{terms}</p>
+</div>
