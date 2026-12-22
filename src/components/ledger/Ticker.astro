@@ -19,6 +19,10 @@ const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
 ---
 
 <div class="tape" aria-label="Live figures">
+  <button class="tape__pause" type="button" aria-pressed="false" hidden>
+    <span class="tape__pause-icon" aria-hidden="true">❚❚</span>
+    <span class="tape__pause-label">Pause motion</span>
+  </button>
   <div class="tape__track">
     {
       [0, 1].map((copy) => (
@@ -74,7 +78,50 @@ const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
     animation: tape 70s linear infinite;
   }
 
-  .tape:hover .tape__track {
+  .tape__pause {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0 0.9rem 0 1.6rem;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--ink) 1.1rem);
+    color: var(--paper);
+    font: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .tape__pause[hidden] {
+    display: none;
+  }
+
+  .tape__pause-icon {
+    font-size: 0.6rem;
+  }
+
+  @media (max-width: 560px) {
+    .tape__pause-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .tape__pause {
+      min-width: 44px;
+      justify-content: center;
+    }
+  }
+
+  .tape:hover .tape__track,
+  .tape:focus-within .tape__track {
     animation-play-state: paused;
   }
 
@@ -123,6 +170,9 @@ const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .tape__pause {
+      display: none !important;
+    }
     .tape {
       overflow-x: auto;
       scrollbar-width: none;
@@ -132,3 +182,19 @@ const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
     }
   }
 </style>
+
+<script>
+  // One switch pauses the ticker and the product reel together.
+  const btn = document.querySelector<HTMLButtonElement>(".tape__pause");
+  if (btn && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const label = btn.querySelector<HTMLElement>(".tape__pause-label")!;
+    const icon = btn.querySelector<HTMLElement>(".tape__pause-icon")!;
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const paused = document.documentElement.classList.toggle("motion-paused");
+      btn.setAttribute("aria-pressed", String(paused));
+      label.textContent = paused ? "Play motion" : "Pause motion";
+      icon.textContent = paused ? "▶" : "❚❚";
+    });
+  }
+</script>

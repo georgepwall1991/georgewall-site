@@ -318,6 +318,10 @@ a {
     color 0.2s ease;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn:hover {
   background: var(--signal);
   border-color: var(--signal);
@@ -646,4 +650,10 @@ a {
   @view-transition {
     navigation: none;
   }
+}
+
+/* Pause switch for the ticker and reel (WCAG 2.2.2). */
+.motion-paused .tape__track,
+.motion-paused .reel__track {
+  animation-play-state: paused !important;
 }

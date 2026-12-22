@@ -134,7 +134,8 @@ const jsonLd = {
         document.documentElement.classList.add("js");
         try {
           // An explicit choice wins; otherwise follow the system setting.
-          const stored = localStorage.getItem("ledger-theme");
+          // atlas-theme is the pre-v3 key: keep a choice made on the old design.
+          const stored = localStorage.getItem("ledger-theme") ?? localStorage.getItem("atlas-theme");
           const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           document.documentElement.dataset.theme = stored ?? system;
         } catch (_) {
