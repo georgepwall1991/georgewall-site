@@ -75,6 +75,7 @@ export interface HomeCopy {
   languages: string;
   support: string;
   privacy: string;
+  termsLink: string;
 }
 
 export const HOMES: HomeCopy[] = [
@@ -152,6 +153,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Languages",
     support: "Support",
     privacy: "Privacy",
+    termsLink: "Terms",
   },
   {
     slug: "es",
@@ -222,6 +224,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Idiomas",
     support: "Soporte",
     privacy: "Privacidad",
+    termsLink: "Términos",
   },
   {
     slug: "pt-br",
@@ -292,6 +295,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Idiomas",
     support: "Suporte",
     privacy: "Privacidade",
+    termsLink: "Termos",
   },
   {
     slug: "fr",
@@ -362,6 +366,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Langues",
     support: "Assistance",
     privacy: "Confidentialité",
+    termsLink: "Conditions",
   },
   {
     slug: "de",
@@ -432,6 +437,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Sprachen",
     support: "Hilfe",
     privacy: "Datenschutz",
+    termsLink: "Nutzungsbedingungen",
   },
   {
     slug: "it",
@@ -502,6 +508,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Lingue",
     support: "Assistenza",
     privacy: "Privacy",
+    termsLink: "Termini",
   },
   {
     slug: "nl",
@@ -572,6 +579,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Talen",
     support: "Hulp",
     privacy: "Privacy",
+    termsLink: "Voorwaarden",
   },
   {
     slug: "pl",
@@ -642,6 +650,7 @@ export const HOMES: HomeCopy[] = [
     languages: "Języki",
     support: "Pomoc",
     privacy: "Prywatność",
+    termsLink: "Warunki",
   },
   {
     slug: "ja",
@@ -712,6 +721,7 @@ export const HOMES: HomeCopy[] = [
     languages: "言語",
     support: "サポート",
     privacy: "プライバシー",
+    termsLink: "利用規約",
   },
 ];
 
