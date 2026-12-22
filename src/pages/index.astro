@@ -1,16 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import HomeHero from "../components/home/HomeHero.astro";
-import Ventures from "../components/home/Ventures.astro";
-import AppShowcase from "../components/home/AppShowcase.astro";
-import ToolsSection from "../components/home/ToolsSection.astro";
-import WritingList from "../components/home/WritingList.astro";
-import About from "../components/About.astro";
+import Ticker from "../components/ledger/Ticker.astro";
+import Hero from "../components/ledger/Hero.astro";
+import Ventures from "../components/ledger/Ventures.astro";
+import Apps from "../components/ledger/Apps.astro";
+import Tools from "../components/ledger/Tools.astro";
+import Record from "../components/ledger/Record.astro";
+import Writing from "../components/ledger/Writing.astro";
 import Colophon from "../components/Colophon.astro";
 import { getSnapshot, type Repo } from "../data/github";
 import { getNuGetPackages, totalNuGetDownloads } from "../data/nuget";
-import { FEATURED, SECONDARY } from "../data/featured";
+import { FEATURED } from "../data/featured";
 import { PRIVATE_APPS } from "../data/apps";
 import { collabSchemas } from "../data/collabs";
 
@@ -33,13 +34,7 @@ const featuredEntries = FEATURED.map((f) => ({
   package: f.packageId ? packages[f.packageId] : undefined,
   anchor: `work-${slug(f.name)}`,
 }));
-const toolEntries = [...FEATURED, ...SECONDARY]
-  .filter((f) => f.packageId)
-  .map((f) => ({ ...f, package: packages[f.packageId!] }));
 const downloads = totalNuGetDownloads(Object.values(packages));
-const shippedApps = PRIVATE_APPS.filter(
-  (app) => app.status === "App Store",
-).length;
 const avatar = snapshot.user.avatar_url;
 
 // Per-project structured data. Each featured repo is a SoftwareApplication,
@@ -85,14 +80,15 @@ const collabSchema = collabSchemas(`${SITE_URL}/#person`);
 ---
 
 <Base schema={[...softwareSchema, ...appSchema, ...collabSchema]}>
+  <Ticker packages={packages} />
   <SiteHeader />
   <main id="main-content">
-    <HomeHero totalDownloads={downloads} shippedApps={shippedApps} />
+    <Hero totalDownloads={downloads} />
     <Ventures />
-    <AppShowcase apps={PRIVATE_APPS} />
-    <ToolsSection entries={toolEntries} totalDownloads={downloads} />
-    <WritingList />
-    <About avatar={avatar} />
+    <Apps />
+    <Tools packages={packages} totalDownloads={downloads} />
+    <Record avatar={avatar} />
+    <Writing />
   </main>
   <Colophon />
 </Base>

@@ -5,7 +5,8 @@ apps. Repository data comes from the public GitHub API, with a committed
 snapshot for builds and visitors without JavaScript.
 
 - **Framework:** [Astro](https://astro.build) (static output)
-- **Type:** Fraunces · Archivo · JetBrains Mono (self-hosted via Fontsource)
+- **Design:** "Ledger" (v3): the portfolio set like a live fund factsheet
+- **Type:** Geist · Geist Mono (self-hosted via Fontsource)
 - **Data:** GitHub REST API (no token) + `src/data/fallback.json` snapshot
 - **Hosting:** Vercel (free tier)
 

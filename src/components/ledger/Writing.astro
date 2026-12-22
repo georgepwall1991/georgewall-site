@@ -1,0 +1,183 @@
+---
+import { ARTICLES } from "../../data/writing";
+
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+---
+
+<section class="writing" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="chapter__no">05 — Writing</p>
+      <h2 class="display chapter__title" id="writing-title">
+        Things I learnt the <em>hard way</em>.
+      </h2>
+      <p class="chapter__lede">
+        Short, practical notes on production bugs: why tests miss them, and the tools I
+        build to catch them earlier.
+      </p>
+    </header>
+
+    <ol class="notes">
+      {
+        ARTICLES.map((a, i) => (
+          <li class="reveal" style={`--reveal-delay:${i * 70}ms`}>
+            <a class="note" href={`/writing/${a.slug}`}>
+              <time class="note__date tnum" datetime={a.published}>{fmt(a.published)}</time>
+              <span class="note__main">
+                <span class="note__kicker">{a.kicker}</span>
+                <span class="note__title">{a.title}</span>
+                <span class="note__desc">{a.description}</span>
+              </span>
+              <span class="note__time">{a.readingTime}</span>
+              <span class="note__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="writing__more reveal">
+      <a class="link link--on" href="/writing">All writing →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .writing {
+    padding-top: var(--section-gap);
+  }
+
+  .notes {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .note {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    align-items: baseline;
+    padding-block: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    position: relative;
+  }
+
+  .note::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.45s var(--ease-out);
+    z-index: -1;
+  }
+
+  .note:hover::before,
+  .note:focus-visible::before {
+    transform: none;
+  }
+
+  .note:hover,
+  .note:focus-visible {
+    color: var(--paper);
+  }
+
+  .note:hover .note__desc,
+  .note:hover .note__kicker,
+  .note:hover .note__date,
+  .note:hover .note__time {
+    color: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+
+  .notes li {
+    isolation: isolate;
+  }
+
+  .note__date,
+  .note__time,
+  .note__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    transition: color 0.3s ease;
+  }
+
+  .note__date {
+    grid-column: 1 / span 3;
+    padding-left: 0.5rem;
+  }
+
+  .note__main {
+    grid-column: 4 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .note__title {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
+  }
+
+  .note__desc {
+    color: var(--ink-soft);
+    max-width: 60ch;
+    line-height: 1.55;
+    transition: color 0.3s ease;
+  }
+
+  .note__time {
+    grid-column: 11;
+  }
+
+  .note__arrow {
+    grid-column: 12;
+    justify-self: end;
+    padding-right: 0.5rem;
+    font-size: 1.5rem;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .note:hover .note__arrow {
+    transform: translateX(4px);
+  }
+
+  .writing__more {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 820px) {
+    .note {
+      grid-template-columns: 1fr auto;
+      row-gap: 0.75rem;
+    }
+    .note__date {
+      grid-column: 1;
+      padding-left: 0;
+    }
+    .note__time {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .note__main {
+      grid-column: 1 / -1;
+    }
+    .note__arrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .note::before {
+      transition: none;
+    }
+  }
+</style>

@@ -12,6 +12,8 @@
  *   data-nuget-total                → sum of every package, "353,887"
  *   data-nuget-total-k              → sum as "353K+"
  *   data-nuget-bar="<PackageId>"    → sets --w relative to the largest package
+ *   data-nuget-share="<PackageId>"  → sets --share as that package's % of the total
+ *   data-nuget-pct="<PackageId>"    → that package's share as text, "35.7%"
  */
 import { PACKAGE_IDS } from "../data/nuget";
 import { formatCount, formatThousandsPlus } from "../lib/format";
@@ -94,6 +96,15 @@ function apply(raw: Record<string, Live>) {
   document
     .querySelectorAll("[data-nuget-total-k]")
     .forEach((el) => set(el, formatThousandsPlus(total)));
+
+  document.querySelectorAll<HTMLElement>("[data-nuget-share]").forEach((el) => {
+    const live = data[el.dataset.nugetShare!.toLowerCase()];
+    if (live && total) el.style.setProperty("--share", `${((live.downloads / total) * 100).toFixed(2)}%`);
+  });
+  document.querySelectorAll<HTMLElement>("[data-nuget-pct]").forEach((el) => {
+    const live = data[el.dataset.nugetPct!.toLowerCase()];
+    if (live && total) set(el, `${((live.downloads / total) * 100).toFixed(1)}%`);
+  });
 
   const bars = [...document.querySelectorAll<HTMLElement>("[data-nuget-bar]")];
   const max = Math.max(1, ...bars.map((b) => data[b.dataset.nugetBar!.toLowerCase()]?.downloads ?? 0));

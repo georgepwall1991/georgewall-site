@@ -1,73 +1,79 @@
 /* ============================================================================
-   TRACE: design system for georgewall.uk
-   A compiler instrument: carbon, chalk, fault orange and fix blue.
-   Type: Fraunces (display serif) · Archivo (grotesque) · JetBrains Mono.
+   LEDGER: design system for georgewall.uk (v3)
+   A portfolio read like a fund factsheet: bone paper, carbon ink, one cobalt
+   signal and a live green tick. Swiss grid, big grotesque type, mono figures.
+   Type: Geist (everything) · Geist Mono (figures, labels, code).
    ========================================================================== */
 
 /* ----- Tokens ----- */
 :root {
-  /* Dark is the house theme: a near-black studio wall, warm chalk type and a
-     single ember accent. The blue "fix" state survives for tooling details. */
-  --paper: #08090b;
-  --paper-raised: #111318;
-  --paper-sunk: #050607;
-  --ink: #f3efe6;
-  --ink-soft: #b3b1ab;
-  --ink-faint: #82827d;
-  --rule: rgba(243, 239, 230, 0.09);
-  --rule-strong: rgba(243, 239, 230, 0.18);
-  --fault: #ff5b37;
-  --fault-wash: rgba(255, 91, 55, 0.12);
-  --fix: #7cc8ff;
-  --fix-wash: rgba(124, 200, 255, 0.12);
-  --accent: var(--fault);
-  --accent-deep: #ff7a5c;
-  --accent-text: #ff7a5c;
-  --accent-wash: var(--fault-wash);
-  --glass: rgba(255, 255, 255, 0.04);
-  --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.75);
+  --paper: #edebe5;
+  --paper-raised: #f7f6f2;
+  --paper-sunk: #e3e0d8;
+  --ink: #0e0e0d;
+  --ink-soft: #46453f;
+  --ink-faint: #615f58;
+  --rule: rgba(14, 14, 13, 0.12);
+  --rule-strong: rgba(14, 14, 13, 0.26);
+  --signal: #2a44ff;
+  --signal-text: #2236d6;
+  --signal-wash: rgba(42, 68, 255, 0.09);
+  --up: #0b8a47;
+  --up-wash: rgba(11, 138, 71, 0.12);
+  /* Legacy aliases, so older component styles map onto the new palette. */
+  --fault: var(--signal);
+  --fault-wash: var(--signal-wash);
+  --fix: var(--up);
+  --fix-wash: var(--up-wash);
+  --accent: var(--signal);
+  --accent-deep: var(--signal-text);
+  --accent-text: var(--signal-text);
+  --accent-wash: var(--signal-wash);
+  --glass: rgba(14, 14, 13, 0.03);
+  --shadow-lg: 0 40px 90px -50px rgba(20, 18, 10, 0.4);
 
-  --font-display:
-    "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans:
-    "Archivo Variable", "Archivo", system-ui, -apple-system, sans-serif;
-  --font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo,
-    monospace;
+  /* The "night" band: apps and contact sit on carbon in both themes. */
+  --night: #0d0d0f;
+  --night-raised: #17171a;
+  --night-ink: #edebe5;
+  --night-soft: #a9a7a0;
+  --night-rule: rgba(237, 235, 229, 0.12);
 
-  /* Editorial measure + rhythm */
-  --maxw: 1400px;
-  --gutter: clamp(1.15rem, 4.5vw, 4.5rem);
-  --section-gap: clamp(5.5rem, 12vw, 10rem);
-  --radius: 22px;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* The shared squiggle mask (monochrome wave; coloured via the accent). */
+  --maxw: 1520px;
+  --gutter: clamp(1.1rem, 3.6vw, 3.5rem);
+  --section-gap: clamp(5rem, 11vw, 9.5rem);
+  --radius: 14px;
+
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 6 Q5 1 10 6 T20 6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  color-scheme: dark;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --paper: #f4f1ea;
-  --paper-raised: #fbfaf6;
-  --paper-sunk: #ebe7de;
-  --ink: #111214;
-  --ink-soft: #4a4c50;
-  --ink-faint: #6b6d70;
-  --rule: rgba(17, 18, 20, 0.1);
-  --rule-strong: rgba(17, 18, 20, 0.2);
-  --fault: #d63b17;
-  --fault-wash: rgba(214, 59, 23, 0.09);
-  --fix: #006ea8;
-  --fix-wash: rgba(0, 110, 168, 0.09);
-  --accent: var(--fault);
-  --accent-deep: #a8290c;
-  --accent-text: #b02d0e;
-  --accent-wash: var(--fault-wash);
-  --glass: rgba(17, 18, 20, 0.03);
-  --shadow-lg: 0 40px 100px -50px rgba(30, 20, 10, 0.35);
-  color-scheme: light;
+:root[data-theme="dark"] {
+  --paper: #0c0c0e;
+  --paper-raised: #151518;
+  --paper-sunk: #08080a;
+  --ink: #edebe5;
+  --ink-soft: #b0aea6;
+  --ink-faint: #85837c;
+  --rule: rgba(237, 235, 229, 0.1);
+  --rule-strong: rgba(237, 235, 229, 0.22);
+  --signal: #6f80ff;
+  --signal-text: #93a0ff;
+  --signal-wash: rgba(111, 128, 255, 0.14);
+  --up: #3ddc84;
+  --up-wash: rgba(61, 220, 132, 0.14);
+  --glass: rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.8);
+  --night: #151518;
+  --night-raised: #1e1e22;
+  color-scheme: dark;
 }
 
 /* ----- Reset ----- */
@@ -84,24 +90,18 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* Anchor targets clear the sticky masthead instead of hiding under it. */
-[id] {
-  scroll-margin-top: calc(clamp(3.4rem, 7vw, 4.4rem) + 1.25rem);
-}
-
-/* Scrollbar in house colours. */
-html {
   scrollbar-color: var(--rule-strong) var(--paper);
   scrollbar-width: thin;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
   body {
     transition: none;
   }
@@ -111,10 +111,11 @@ body {
   font-family: var(--font-sans);
   background-color: var(--paper);
   color: var(--ink);
-  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.12rem);
+  font-size: clamp(1rem, 0.97rem + 0.2vw, 1.1rem);
   line-height: 1.5;
-  font-variation-settings: "wght" 420;
-  overflow-x: hidden;
+  font-weight: 400;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
   transition:
     background-color 0.5s ease,
     color 0.5s ease;
@@ -131,14 +132,19 @@ a {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--paper);
+  background: var(--signal);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
-  border-radius: 1px;
+  border-radius: 2px;
+}
+
+.num,
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 .skip-link {
@@ -147,8 +153,8 @@ a {
   left: 0.75rem;
   z-index: 10000;
   padding: 0.7rem 1rem;
-  border: 2px solid var(--accent-text);
-  border-radius: 999px;
+  border: 2px solid var(--signal);
+  border-radius: 6px;
   color: var(--ink);
   background: var(--paper-raised);
   font-family: var(--font-mono);
@@ -182,38 +188,28 @@ a {
 /* ----- Typography primitives ----- */
 .display {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-variation-settings:
-    "wght" 680,
-    "wdth" 108;
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  font-weight: 620;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 
-/* Serif accent: one or two words per headline, never a whole line. */
+/* Accent words in a headline: cobalt, same face. No italics in this system. */
 .display em,
 .accent-serif {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings:
-    "opsz" 144,
-    "SOFT" 50,
-    "WONK" 1;
-  letter-spacing: -0.02em;
+  font-style: normal;
+  color: var(--signal-text);
 }
 
-/* Kicker: a restrained diagnostic gutter rather than another decoration. */
 .kicker {
   position: relative;
   width: fit-content;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
   font-weight: 500;
@@ -221,14 +217,11 @@ a {
 
 .kicker::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-wash);
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
 }
 
-/* Centered contexts (footer CTA) need the shrink-wrapped kicker recentred. */
 .colophon__cta .kicker {
   margin-inline: auto;
 }
@@ -236,16 +229,13 @@ a {
 .label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
 
 .serif {
-  font-family: var(--font-display);
-  font-variation-settings:
-    "opsz" 40,
-    "WONK" 0;
+  font-family: var(--font-sans);
 }
 
 /* ----- Links ----- */
@@ -262,8 +252,8 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.08em;
-  height: 2px;
+  bottom: -0.06em;
+  height: 1.5px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -275,10 +265,9 @@ a {
   transform: scaleX(1);
 }
 
-/* A primary link keeps its underline, then shifts to the fix state on intent. */
 .link--on::after {
   transform: scaleX(1);
-  opacity: 0.42;
+  opacity: 0.35;
   transition:
     opacity 0.3s var(--ease),
     background 0.3s ease;
@@ -287,7 +276,7 @@ a {
 .link--on:hover::after,
 .link--on:focus-visible::after {
   opacity: 1;
-  background: var(--fix);
+  background: var(--signal);
 }
 
 /* ----- Tag / chip ----- */
@@ -297,11 +286,11 @@ a {
   gap: 0.4em;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--ink-soft);
-  padding: 0.28em 0.6em;
+  padding: 0.3em 0.6em;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -309,30 +298,29 @@ a {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6em;
+  min-height: 48px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 560;
   letter-spacing: -0.01em;
   text-decoration: none;
   color: var(--paper);
   background: var(--ink);
-  padding: 0.95em 1.5em;
+  padding: 0.85em 1.35em;
   border: 1px solid var(--ink);
-  border-radius: 999px;
+  border-radius: 6px;
   cursor: pointer;
-  transform: translateY(0);
   transition:
-    transform 0.3s var(--ease),
-    background 0.25s ease,
-    border-color 0.25s ease,
-    color 0.25s ease;
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--signal);
+  border-color: var(--signal);
   color: #fff;
 }
 
@@ -353,10 +341,10 @@ a {
 }
 
 .btn:hover .arrow {
-  transform: translate(3px, -3px);
+  transform: translate(2px, -2px);
 }
 
-/* ----- Section heading (shared by the homepage chapters) ----- */
+/* ----- Section heading (shared by older pages) ----- */
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -385,6 +373,74 @@ a {
   .section-head {
     grid-template-columns: 1fr;
     align-items: start;
+  }
+}
+
+/* ----- Ledger chapter head: number, rule, title ----- */
+.chapter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid currentColor;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.chapter__no {
+  grid-column: 1 / span 3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chapter__title {
+  grid-column: 4 / span 9;
+  font-size: clamp(2.4rem, 6.2vw, 6rem);
+}
+
+.chapter__lede {
+  grid-column: 4 / span 6;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 0.96rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+@media (max-width: 820px) {
+  .chapter__no,
+  .chapter__title,
+  .chapter__lede {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Live dot: a ticking green pip for figures refreshed in the browser. */
+.live-dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 0 var(--up-wash);
+  animation: live-pulse 2.4s ease-out infinite;
+  flex: none;
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.6em transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
   }
 }
 

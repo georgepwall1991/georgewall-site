@@ -3,11 +3,11 @@
 // and persists the choice.
 ---
 
-<button class="theme-toggle" type="button" aria-label="Dark colour theme" aria-pressed="true" title="Switch to light colour theme">
+<button class="theme-toggle" type="button" title="Switch colour theme">
   <span class="theme-toggle__track">
     <span class="theme-toggle__thumb"></span>
   </span>
-  <span class="theme-toggle__label" data-label-light="Light" data-label-dark="Dark">Light</span>
+  <span class="theme-toggle__label" data-label-light="Light" data-label-dark="Dark">Light</span><span class="sr-only" data-theme-sr>colour theme, switch to dark</span>
 </button>
 
 <style>
@@ -48,7 +48,7 @@
   }
 
   /* Dark (default) parks the thumb right; light slides it home. */
-  :global(:root:not([data-theme='light'])) .theme-toggle__thumb {
+  :global(:root[data-theme='dark']) .theme-toggle__thumb {
     transform: translate(1.2em, -50%);
   }
 
@@ -95,9 +95,10 @@
     if (btn) {
       const action = isDark ? 'Switch to light colour theme' : 'Switch to dark colour theme';
       btn.setAttribute('title', action);
-      btn.setAttribute('aria-pressed', String(isDark));
+      const sr = btn.querySelector<HTMLElement>('[data-theme-sr]');
+      if (sr) sr.textContent = isDark ? 'colour theme, switch to light' : 'colour theme, switch to dark';
     }
-    themeColour?.setAttribute('content', isDark ? '#08090b' : '#f4f1ea');
+    themeColour?.setAttribute('content', isDark ? '#0c0c0e' : '#edebe5');
   }
 
   btn?.addEventListener('click', () => {
@@ -107,7 +108,7 @@
       syncLabel();
     };
     try {
-      localStorage.setItem('atlas-theme', next);
+      localStorage.setItem('ledger-theme', next);
     } catch (_) {
       /* Private mode. Ignore. */
     }

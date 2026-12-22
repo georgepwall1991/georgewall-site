@@ -1,0 +1,767 @@
+---
+/**
+ * Developer tools as a positions table: every NuGet package, its version,
+ * downloads and share of the total. Counts, versions, shares and the ranking
+ * are refreshed live in the browser by nuget-live.ts. Below it, the analyser
+ * bench: pick a diagnostic, see the flagged code, apply the quick fix.
+ */
+import { FEATURED, SECONDARY } from "../../data/featured";
+import type { NuGetPackage, PackageId } from "../../data/nuget";
+import { formatCount } from "../../lib/format";
+
+interface Props {
+  packages: Record<PackageId, NuGetPackage>;
+  totalDownloads: number;
+}
+const { packages, totalDownloads } = Astro.props;
+
+const editorial = new Map([...FEATURED, ...SECONDARY].filter((f) => f.packageId).map((f) => [f.packageId!, f]));
+const rows = Object.values(packages)
+  .map((p) => {
+    const f = editorial.get(p.id as PackageId);
+    const base = p.id.replace(/\.(Scan|Tool)$/, "");
+    return {
+      id: p.id,
+      title: f?.title ?? p.id,
+      kind: f ? f.kicker.split("·").pop()!.trim() : p.id.endsWith(".Tool") ? "CLI edition" : "Scan edition",
+      companion: !f,
+      base,
+      version: p.version,
+      downloads: p.totalDownloads,
+      href: f?.primary?.href ?? p.url,
+    };
+  })
+  .sort((a, b) => b.downloads - a.downloads);
+const max = rows[0]?.downloads ?? 1;
+const pct = (n: number) => ((n / Math.max(1, totalDownloads)) * 100);
+
+const proofs = FEATURED.filter((f) => f.proof);
+---
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="chapter__no">03 — Developer tools</p>
+      <h2 class="display chapter__title" id="tools-title">
+        Guardrails for <em>.NET</em> teams.
+      </h2>
+      <p class="chapter__lede">
+        Roslyn analysers, source generators and CLIs that catch production bugs while the
+        code is still in the editor. Free and open source.
+      </p>
+    </header>
+
+    <div class="aum reveal">
+      <div class="aum__fig">
+        <p class="aum__label"><span class="live-dot" aria-hidden="true"></span> Total downloads · live from NuGet</p>
+        <p class="aum__num tnum" data-nuget-total>{formatCount(totalDownloads)}</p>
+      </div>
+      <div class="alloc" aria-hidden="true">
+        {
+          rows.map((r, i) => (
+            <span
+              class={`alloc__seg ${i === 0 ? "is-lead" : ""}`}
+              style={`--share:${pct(r.downloads).toFixed(2)}%; --o:${Math.max(0.18, 1 - i * 0.11).toFixed(2)}`}
+              data-nuget-share={r.id}
+              title={r.title}
+            />
+          ))
+        }
+      </div>
+      <p class="aum__note">Share of downloads by package. {rows.length} packages, {rows.filter((r) => !r.companion).length} tools and {rows.filter((r) => r.companion).length} companion editions.</p>
+    </div>
+
+    <div class="positions reveal">
+      <div class="positions__head" aria-hidden="true">
+        <span class="c-no">#</span>
+        <span>Package</span>
+        <span class="c-kind">Area</span>
+        <span class="c-ver">Version</span>
+        <span class="c-num">Downloads</span>
+        <span class="c-share">Share</span>
+      </div>
+      <ol class="positions__list" aria-label="NuGet packages by downloads">
+        {
+          rows.map((r) => (
+            <li class={`pos ${r.companion ? "pos--minor" : ""}`}>
+              <span class="c-no tnum" aria-hidden="true" />
+              <a class="pos__name" href={r.href} target="_blank" rel="noopener">
+                {r.title}
+                <span class="pos__arrow" aria-hidden="true">↗</span>
+              </a>
+              <span class="c-kind">{r.kind}</span>
+              <span class="c-ver tnum" data-nuget-version={r.id}>v{r.version}</span>
+              <span class="c-num tnum"><span class="sr-only">Downloads: </span><span data-nuget={r.id}>{formatCount(r.downloads)}</span></span>
+              <span class="c-share">
+                <span
+                  class="pos__bar"
+                  style={`--w:${((r.downloads / max) * 100).toFixed(1)}%`}
+                  data-nuget-bar={r.id}
+                  aria-hidden="true"
+                />
+                <span class="pos__pct tnum" data-nuget-pct={r.id}>{pct(r.downloads).toFixed(1)}%</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="bench reveal" data-bench aria-label="Analyser bench">
+      <div class="bench__side">
+        <p class="bench__label">Try an analyser</p>
+        <div class="bench__tabs" role="tablist" aria-label="Pick an analyser">
+          {
+            proofs.map((f, i) => (
+              <button
+                type="button"
+                class="bench__tab"
+                role="tab"
+                id={`bench-tab-${i}`}
+                aria-controls={`bench-panel-${i}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+              >
+                <span class="bench__code">{f.proof!.diagnostic}</span>
+                <span class="bench__name">{f.title}</span>
+                <span class="bench__kicker">{f.kicker}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        proofs.map((f, i) => {
+          const p = f.proof!;
+          const changed = Math.max(0, p.before.findIndex((l, n) => l !== p.after[n]));
+          return (
+            <div
+              class="bench__panel"
+              role="tabpanel"
+              id={`bench-panel-${i}`}
+              aria-labelledby={`bench-tab-${i}`}
+              hidden={i !== 0}
+              data-state="before"
+            >
+              <div class="ide">
+                <div class="ide__bar">
+                  <span class="ide__file">{p.file}</span>
+                  <span class="ide__status" aria-live="polite">
+                    <span class="ide__warn">⚠ 1 warning · {p.diagnostic}</span>
+                    <span class="ide__ok">✓ 0 warnings</span>
+                  </span>
+                </div>
+                <div class="ide__code ide__code--before">
+                  <p class="ide__tag">Before</p>
+                  {p.before.map((line, n) => (
+                    <code class={n === changed ? "is-flagged" : ""}>
+                      <span class="ide__ln" aria-hidden="true">{p.line + n}</span>
+                      <span>{line}</span>
+                    </code>
+                  ))}
+                  <p class="ide__diag">
+                    <b>{p.diagnostic}</b> {p.problem}
+                  </p>
+                </div>
+                <div class="ide__code ide__code--after">
+                  <p class="ide__tag">After · {p.fix}</p>
+                  {p.after.map((line, n) => (
+                    <code class={n === changed ? "is-fixed" : ""}>
+                      <span class="ide__ln" aria-hidden="true">{p.line + n}</span>
+                      <span>{line}</span>
+                    </code>
+                  ))}
+                  <p class="ide__diag ide__diag--ok">{p.result}</p>
+                </div>
+              </div>
+              <div class="bench__foot">
+                <button type="button" class="btn bench__apply" hidden>
+                  <span class="bench__apply-do">Apply quick fix</span>
+                  <span class="bench__apply-undo">Show the problem again</span>
+                  <kbd aria-hidden="true">Ctrl .</kbd>
+                </button>
+                {f.primary && (
+                  <a class="btn btn--ghost" href={f.primary.href} target="_blank" rel="noopener">
+                    {f.primary.label} <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <p class="tools__more reveal">
+      <a class="link link--on" href="/work">Every project, with live GitHub data →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .tools {
+    padding-top: var(--section-gap);
+  }
+
+  /* ----- Headline figure + allocation bar ----- */
+  .aum {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 1rem;
+    align-items: end;
+  }
+
+  .aum__fig {
+    grid-column: 1 / -1;
+  }
+
+  .aum__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .aum__num {
+    margin-top: 0.4rem;
+    font-size: clamp(4.5rem, 17vw, 16rem);
+    font-weight: 600;
+    letter-spacing: -0.075em;
+    line-height: 0.82;
+    margin-left: -0.05em;
+  }
+
+  .alloc {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 2px;
+    height: 18px;
+    margin-top: 1.25rem;
+  }
+
+  .alloc__seg {
+    flex: 0 1 var(--share);
+    min-width: 3px;
+    background: color-mix(in srgb, var(--ink) calc(var(--o) * 100%), transparent);
+    transform-origin: 0 50%;
+  }
+
+  .alloc__seg.is-lead {
+    background: var(--signal);
+  }
+
+  :global(.js) .aum:not(.is-in) .alloc__seg {
+    transform: scaleX(0);
+  }
+
+  .alloc__seg {
+    transition: transform 1.1s var(--ease-out), flex-basis 0.6s ease;
+  }
+
+  .aum__note {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  /* ----- Positions table ----- */
+  .positions {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .positions__head,
+  .pos {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 2.2fr) minmax(0, 1fr) 7rem 7.5rem minmax(0, 1.4fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .positions__head {
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .positions__list {
+    list-style: none;
+    counter-reset: pos;
+  }
+
+  .pos {
+    counter-increment: pos;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.2s ease;
+  }
+
+  .pos:hover {
+    background: var(--glass);
+  }
+
+  .pos .c-no::before {
+    content: counter(pos, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  .pos__name {
+    font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 560;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .pos__arrow {
+    color: var(--ink-faint);
+    font-size: 0.8em;
+    transition: transform 0.2s var(--ease), color 0.2s ease;
+  }
+
+  .pos__name:hover .pos__arrow {
+    color: var(--signal);
+    transform: translate(2px, -2px);
+  }
+
+  .pos--minor .pos__name {
+    font-weight: 440;
+    font-size: clamp(0.92rem, 0.88rem + 0.2vw, 1.02rem);
+    color: var(--ink-soft);
+  }
+
+  .c-kind,
+  .c-ver {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+
+  .c-num {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .positions__head .c-num {
+    text-align: right;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .positions__head .c-kind,
+  .positions__head .c-ver {
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .c-share {
+    display: grid;
+    grid-template-columns: 1fr 3.4rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .pos__bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--signal) var(--w), var(--rule) var(--w));
+    border-radius: 1px;
+  }
+
+  .pos__pct {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .positions__head,
+    .pos {
+      grid-template-columns: 2rem minmax(0, 1fr) 6.5rem;
+      row-gap: 0.25rem;
+    }
+    .positions__head .c-kind,
+    .positions__head .c-ver,
+    .positions__head .c-share {
+      display: none;
+    }
+    .pos .c-kind {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .pos .c-ver {
+      grid-column: 3;
+      grid-row: 2;
+      text-align: right;
+    }
+    .pos .c-num {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .pos .c-share {
+      grid-column: 2 / -1;
+      grid-row: 3;
+    }
+    .pos .c-no {
+      grid-row: 1;
+    }
+  }
+
+  /* ----- Bench ----- */
+  .bench {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 1.5rem;
+  }
+
+  .bench__side {
+    grid-column: 1 / span 4;
+  }
+
+  .bench__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 0.75rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .bench__tabs {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bench__tab {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    text-align: left;
+    padding: 1rem 0.25rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font: inherit;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease, padding 0.3s var(--ease);
+  }
+
+  .bench__tab[aria-selected="true"] {
+    color: var(--ink);
+    padding-left: 1rem;
+  }
+
+  .bench__tab[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    bottom: 1rem;
+    width: 3px;
+    background: var(--signal);
+  }
+
+  .bench__code {
+    grid-row: span 2;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.3em 0.45em;
+    border-radius: 4px;
+    background: var(--paper-sunk);
+    align-self: start;
+  }
+
+  .bench__tab[aria-selected="true"] .bench__code {
+    background: var(--signal);
+    color: #fff;
+  }
+
+  .bench__name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .bench__kicker {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+
+  .bench__panel {
+    grid-column: 6 / span 7;
+  }
+
+  .ide {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111114;
+    color: #e6e4de;
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-mono);
+    font-size: clamp(0.78rem, 0.74rem + 0.2vw, 0.9rem);
+  }
+
+  .ide__bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.72rem;
+    color: #a9a7a0;
+  }
+
+  .ide__warn {
+    color: #ffb547;
+  }
+
+  .ide__ok {
+    color: #3ddc84;
+    display: none;
+  }
+
+  .ide__code {
+    padding: 1.1rem 1rem 1.25rem;
+  }
+
+  .ide__code code {
+    display: flex;
+    gap: 1.1rem;
+    padding-block: 0.12rem;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .ide__ln {
+    width: 2ch;
+    text-align: right;
+    color: #5f5e59;
+    flex: none;
+  }
+
+  .ide__tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7f7d76;
+    margin-bottom: 0.6rem;
+  }
+
+  .is-flagged > span:last-child {
+    text-decoration: underline wavy #ffb547;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 4px;
+  }
+
+  .is-fixed {
+    background: rgba(61, 220, 132, 0.1);
+    box-shadow: inset 3px 0 0 #3ddc84;
+  }
+
+  .ide__diag {
+    margin-top: 0.9rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(255, 181, 71, 0.1);
+    color: #e6e4de;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .ide__diag b {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #ffb547;
+    margin-right: 0.4em;
+  }
+
+  .ide__diag--ok {
+    background: rgba(61, 220, 132, 0.1);
+  }
+
+  .ide__code--after {
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  }
+
+  /* With JS the bench shows one state at a time and animates between them. */
+  :global(.js) .bench__panel[data-state="before"] .ide__code--after,
+  :global(.js) .bench__panel[data-state="after"] .ide__code--before {
+    display: none;
+  }
+
+  :global(.js) .bench__panel[data-state="after"] .ide__warn {
+    display: none;
+  }
+
+  :global(.js) .bench__panel[data-state="after"] .ide__ok {
+    display: inline;
+  }
+
+  :global(.js) .bench__panel[data-state="after"] .ide__code--after {
+    border-top: 0;
+    animation: fix-in 0.5s var(--ease-out);
+  }
+
+  :global(.js) .bench__panel[data-state="after"] .is-fixed {
+    animation: fix-flash 1.2s ease-out;
+  }
+
+  @keyframes fix-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes fix-flash {
+    from {
+      background: rgba(61, 220, 132, 0.35);
+    }
+  }
+
+  .bench__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .bench__apply kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.15em 0.4em;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  .bench__apply-undo {
+    display: none;
+  }
+
+  .bench__panel[data-state="after"] .bench__apply-do {
+    display: none;
+  }
+
+  .bench__panel[data-state="after"] .bench__apply-undo {
+    display: inline;
+  }
+
+  .tools__more {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 1000px) {
+    .bench__side,
+    .bench__panel {
+      grid-column: 1 / -1;
+    }
+    .bench__tabs {
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+    }
+    .bench__tab {
+      flex: none;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.75rem;
+    }
+    .bench__tab[aria-selected="true"] {
+      padding-left: 0.75rem;
+      border-color: var(--ink);
+    }
+    .bench__tab[aria-selected="true"]::before,
+    .bench__kicker {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .alloc__seg {
+      transition: none;
+    }
+    :global(.js) .aum:not(.is-in) .alloc__seg {
+      transform: none;
+    }
+    :global(.js) .bench__panel[data-state="after"] .ide__code--after,
+    :global(.js) .bench__panel[data-state="after"] .is-fixed {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const bench = document.querySelector<HTMLElement>("[data-bench]");
+  if (bench) {
+    const tabs = [...bench.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...bench.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, n) => {
+        t.setAttribute("aria-selected", String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+      });
+      panels.forEach((p, n) => {
+        p.hidden = n !== i;
+        p.dataset.state = "before";
+      });
+      if (focus) tabs[i].focus();
+    };
+
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select((i + step + tabs.length) % tabs.length, true);
+      });
+    });
+
+    const toggle = (panel: HTMLElement) => {
+      panel.dataset.state = panel.dataset.state === "after" ? "before" : "after";
+    };
+
+    panels.forEach((p) => {
+      const apply = p.querySelector<HTMLButtonElement>(".bench__apply")!;
+      apply.hidden = false;
+      apply.addEventListener("click", () => toggle(p));
+    });
+
+    // Ctrl+. / Cmd+. applies the fix, like the IDE, while the bench is in view.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "." || !(e.ctrlKey || e.metaKey)) return;
+      const r = bench.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const panel = panels.find((p) => !p.hidden);
+      if (!panel) return;
+      e.preventDefault();
+      toggle(panel);
+    });
+  }
+</script>

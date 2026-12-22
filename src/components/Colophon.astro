@@ -5,53 +5,50 @@ const year = new Date().getFullYear();
 
 <footer class="colophon" id="contact">
   <div class="wrap">
-    <div class="colophon__cta reveal">
-      <p class="kicker">Get in touch</p>
-      <h2 class="display colophon__title">
-        Got something worth <em>building</em>?
+    <div class="colophon__cta">
+      <p class="colophon__no">06 — Contact</p>
+      <h2 class="colophon__title reveal">
+        Got something<br />worth <em>building</em>?
       </h2>
-      <p class="colophon__lede">
-        Product work, a .NET codebase that needs guardrails, or an idea you want shipped.
-        Email is the fastest way to reach me.
-      </p>
-      <div class="colophon__actions">
-        <a class="btn" href={`mailto:${SITE.email}`}>
-          {SITE.email}<span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <button class="btn btn--ghost colophon__copy" type="button" data-email={SITE.email} hidden>
-          <span class="colophon__copy-label">Copy address</span>
-        </button>
-        <a class="btn btn--ghost" href={SITE.github} target="_blank" rel="noopener">
-          GitHub<span class="arrow" aria-hidden="true">↗</span>
-        </a>
+      <div class="colophon__row reveal">
+        <p class="colophon__lede">
+          Product work, a .NET codebase that needs guardrails, or an idea you want shipped.
+          Email is the fastest way to reach me.
+        </p>
+        <div class="colophon__actions">
+          <a class="colophon__mail" href={`mailto:${SITE.email}`}>
+            {SITE.email}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="colophon__btns">
+            <button class="btn btn--light colophon__copy" type="button" data-email={SITE.email} hidden>
+              <span class="colophon__copy-label">Copy address</span>
+            </button>
+            <a class="btn btn--ghost" href={SITE.github} target="_blank" rel="noopener">
+              GitHub<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn--ghost" href="https://www.nuget.org/profiles/GeorgeWall1991" target="_blank" rel="noopener">
+              NuGet<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="colophon__foot">
-      <div class="colophon__col">
-        <p class="label">Colophon</p>
-        <p class="colophon__note">
-          Set in <span class="serif">Fraunces</span>, Archivo &amp; JetBrains&nbsp;Mono.
-          Built with Astro; repository data read from the GitHub API. Static, frontend-only,
-          hosted on Vercel because simple is usually enough.
-        </p>
-      </div>
-      <div class="colophon__col">
-        <p class="label">Index</p>
-        <ul class="colophon__links">
-          <li><a class="link" href="/#ventures">Ventures</a></li>
-          <li><a class="link" href="/#apps">Apps</a></li>
-          <li><a class="link" href="/work">All projects</a></li>
-          <li><a class="link" href="/writing">Writing</a></li>
-          <li><a class="link" href="/#about">About</a></li>
-          <li><a class="link" href="#top">Back to top ↑</a></li>
-        </ul>
-      </div>
-      <div class="colophon__col colophon__col--end">
-        <p class="label">No.&nbsp;{SITE.issueNo} · {SITE.location}</p>
-        <p class="colophon__sign">George&nbsp;Wall</p>
-        <p class="colophon__copy">© {year} · georgewall.uk</p>
-      </div>
+      <p class="colophon__sign">George Wall</p>
+      <ul class="colophon__links">
+        <li><a class="link" href="/#ventures">Ventures</a></li>
+        <li><a class="link" href="/#apps">Apps</a></li>
+        <li><a class="link" href="/#tools">Tools</a></li>
+        <li><a class="link" href="/work">All projects</a></li>
+        <li><a class="link" href="/writing">Writing</a></li>
+        <li><a class="link" href="/#about">About</a></li>
+        <li><a class="link" href="#top">Back to top ↑</a></li>
+      </ul>
+      <p class="colophon__note">
+        © {year} · {SITE.location} · Set in Geist and Geist Mono. Built with Astro, hosted on
+        Vercel. Download counts refresh live from NuGet.
+      </p>
     </div>
   </div>
 </footer>
@@ -59,117 +56,165 @@ const year = new Date().getFullYear();
 <style>
   .colophon {
     margin-top: var(--section-gap);
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    padding-top: clamp(3.5rem, 8vw, 7rem);
+    padding-bottom: 2rem;
+    background: var(--night);
+    color: var(--night-ink);
+    --ink: var(--night-ink);
+    --ink-soft: var(--night-soft);
+    --ink-faint: #8a8880;
+    --rule: var(--night-rule);
+    --rule-strong: rgba(237, 235, 229, 0.24);
+    --paper: var(--night);
+    --signal-text: #93a0ff;
   }
 
-  .colophon__cta {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    text-align: center;
-    padding: clamp(3.5rem, 9vw, 7rem) clamp(1.25rem, 4vw, 3rem);
-    margin-bottom: clamp(3rem, 6vw, 4.5rem);
-    border-radius: calc(var(--radius) + 10px);
-    border: 1px solid var(--rule);
-    background:
-      radial-gradient(ellipse 60% 80% at 50% 120%, rgba(255, 91, 55, 0.35), transparent 70%),
-      var(--paper-raised);
+  .colophon__no {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--ink);
   }
+
   .colophon__title {
-    font-size: clamp(2.6rem, 7.5vw, 6.6rem);
-    margin: 1.2rem auto 1.4rem;
-    max-width: 14ch;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(3.2rem, 10.5vw, 11rem);
+    font-weight: 640;
+    letter-spacing: -0.07em;
+    line-height: 0.86;
   }
+
   .colophon__title em {
-    color: var(--accent);
+    font-style: normal;
+    color: var(--signal-text);
   }
+
+  .colophon__row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
   .colophon__lede {
-    max-width: 44ch;
-    margin: 0 auto 2.4rem;
+    grid-column: 1 / span 4;
     color: var(--ink-soft);
-    font-size: clamp(1rem, 0.96rem + 0.3vw, 1.15rem);
     line-height: 1.6;
   }
 
   .colophon__actions {
+    grid-column: 6 / span 7;
+  }
+
+  .colophon__mail {
     display: flex;
-    gap: 0.9rem;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1.5px solid var(--ink);
+    font-size: clamp(1.3rem, 0.8rem + 2.4vw, 3rem);
+    font-weight: 560;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .colophon__mail:hover {
+    color: var(--signal-text);
+    border-color: var(--signal-text);
+  }
+
+  .colophon__mail .arrow {
+    font-size: 0.7em;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .colophon__mail:hover .arrow {
+    transform: translate(4px, -4px);
+  }
+
+  .colophon__btns {
+    display: flex;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
   }
 
-  .colophon__foot {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 2rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--rule);
-  }
-  .colophon__col .label {
-    margin-bottom: 0.9rem;
-  }
-  .colophon__note {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 38ch;
-  }
-  .colophon__links {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-  .colophon__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .colophon__col--end {
-    text-align: right;
-  }
-  .colophon__sign {
-    font-variation-settings: 'wght' 700, 'wdth' 110;
-    letter-spacing: -0.05em;
-    font-size: clamp(1.8rem, 3.4vw, 2.8rem);
-    line-height: 1;
-    margin: 0.4rem 0;
-  }
-  .colophon__reg {
-    font-family: var(--font-mono);
-    font-size: 0.4em;
-    color: var(--accent-text);
-    vertical-align: super;
-  }
-  .colophon__copy {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-faint);
+  .colophon .btn--light {
+    background: var(--night-ink);
+    color: var(--night);
+    border-color: var(--night-ink);
   }
 
-  .colophon__copy[data-copied] {
-    background: var(--accent);
-    border-color: var(--accent);
+  .colophon .btn--light:hover {
+    background: var(--signal);
+    border-color: var(--signal);
     color: #fff;
   }
 
-  @media (max-width: 760px) {
-    .colophon__foot {
-      grid-template-columns: 1fr;
-      gap: 2.2rem;
-    }
-    .colophon__col--end {
-      text-align: left;
+  .colophon__copy[data-copied] {
+    background: #3ddc84;
+    border-color: #3ddc84;
+  }
+
+  .colophon__foot {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 1.25rem;
+    align-items: baseline;
+  }
+
+  .colophon__sign {
+    grid-column: 1 / span 3;
+    font-size: 1.15rem;
+    font-weight: 620;
+    letter-spacing: -0.03em;
+  }
+
+  .colophon__links {
+    grid-column: 4 / span 9;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+
+  .colophon__links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .colophon__note {
+    grid-column: 4 / span 9;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .colophon__lede,
+    .colophon__actions,
+    .colophon__sign,
+    .colophon__links,
+    .colophon__note {
+      grid-column: 1 / -1;
     }
   }
 </style>
 
 <script>
-  // Copy-to-clipboard for the email CTA. The button ships hidden and is only
-  // revealed when the Clipboard API exists, so no-JS/insecure contexts never
-  // see a dead control.
   const copyBtn = document.querySelector<HTMLButtonElement>('.colophon__copy');
   const copyLabel = copyBtn?.querySelector<HTMLElement>('.colophon__copy-label');
 

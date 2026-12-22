@@ -1,0 +1,134 @@
+---
+/**
+ * The tape: every NuGet package and App Store release, scrolling like a
+ * market ticker. Package counts are live (nuget-live.ts updates both copies).
+ * The second copy exists only to make the loop seamless, so it is hidden from
+ * assistive tech; the first copy is a plain list.
+ */
+import type { NuGetPackage, PackageId } from "../../data/nuget";
+import { PRIVATE_APPS, LIVE_STATUS } from "../../data/apps";
+import { formatCount } from "../../lib/format";
+
+interface Props {
+  packages: Record<PackageId, NuGetPackage>;
+}
+const { packages } = Astro.props;
+
+const pkgs = Object.values(packages).sort((a, b) => b.totalDownloads - a.totalDownloads);
+const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
+---
+
+<div class="tape" aria-label="Live figures">
+  <div class="tape__track">
+    {
+      [0, 1].map((copy) => (
+        <ul class="tape__list" aria-hidden={copy === 1 ? "true" : undefined}>
+          <li class="tape__item tape__item--lead">
+            <span class="live-dot" aria-hidden="true" />
+            NuGet · live
+          </li>
+          {pkgs.map((p) => (
+            <li class="tape__item">
+              <span class="tape__sym">{p.id}</span>
+              <span class="tape__val tnum" data-nuget={p.id}>
+                {formatCount(p.totalDownloads)}
+              </span>
+              <span class="tape__up" aria-hidden="true">▲</span>
+              <span class="tape__ver" data-nuget-version={p.id}>
+                v{p.version}
+              </span>
+            </li>
+          ))}
+          <li class="tape__item tape__item--lead">App Store</li>
+          {apps.map((a) => (
+            <li class="tape__item">
+              <span class="tape__sym">{a.name}</span>
+              <span class="tape__ver">{a.release}</span>
+              <span class="tape__up" aria-hidden="true">●</span>
+              <span class="tape__val">Live</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .tape {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .tape__track {
+    display: flex;
+    width: max-content;
+    animation: tape 70s linear infinite;
+  }
+
+  .tape:hover .tape__track {
+    animation-play-state: paused;
+  }
+
+  .tape__list {
+    display: flex;
+    list-style: none;
+    flex: none;
+  }
+
+  .tape__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    padding-inline: 1.1rem;
+    white-space: nowrap;
+    border-right: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+  }
+
+  .tape__item--lead {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--paper) 62%, transparent);
+  }
+
+  .tape__sym {
+    font-weight: 600;
+  }
+
+  .tape__up {
+    color: var(--up);
+    font-size: 0.8em;
+  }
+
+  :global(:root:not([data-theme="dark"])) .tape__up {
+    color: #3ddc84;
+  }
+
+  .tape__ver {
+    color: color-mix(in srgb, var(--paper) 58%, transparent);
+  }
+
+  @keyframes tape {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tape {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tape__track {
+      animation: none;
+    }
+  }
+</style>
