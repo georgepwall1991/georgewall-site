@@ -1,6 +1,10 @@
 ---
 import { formatCount, formatThousandsPlus } from "../../lib/format";
 import Device from "../apps/Device.astro";
+import { srcsetFor } from "../../lib/variants";
+
+const POSTER = "/apps/gemgame/v252/01-combo.webp";
+const PHONE_SIZES = "(max-width: 980px) 36vw, 250px";
 
 interface Props {
   totalDownloads: number;
@@ -12,10 +16,10 @@ const { totalDownloads, shippedApps } = Astro.props;
 const downloadsLabel = formatThousandsPlus(totalDownloads);
 
 const STATS = [
-  { value: downloadsLabel, label: "NuGet downloads across my .NET tools" },
+  { value: downloadsLabel, label: "NuGet downloads across my .NET tools", liveK: true },
   { value: String(shippedApps), label: "iOS apps live on the App Store" },
   { value: "2", label: "Ventures: co-founder of INFLU, collaborator on Dansu" },
-  { value: "10+", label: "Years engineering fintech systems" },
+  { value: "14", label: "Years in asset management and investment banks" },
 ];
 
 const MARQUEE = [
@@ -59,15 +63,16 @@ const MARQUEE = [
       </h1>
 
       <p class="hero__lede intro" style="--intro-delay: 420ms">
-        I'm George Wall. I co-founded <a class="hero__inline" href="#ventures"
+        I'm George Wall. I've spent 14 years building software for asset managers and
+        investment banks. I also co-founded <a class="hero__inline" href="#ventures"
           >INFLU</a
         >, a fashion intelligence platform, helped collaborate on <a
           class="hero__inline"
           href="#ventures">Dansu</a
         >, ship my own <a class="hero__inline" href="#apps">iOS apps</a>, and write
-        <a class="hero__inline" href="#tools">.NET analysers</a> with {
+        <a class="hero__inline" href="#tools">.NET analysers</a> with <span data-nuget-total>{
           formatCount(totalDownloads)
-        } downloads on NuGet.
+        }</span> downloads on NuGet.
       </p>
 
       <div class="hero__actions intro" style="--intro-delay: 520ms">
@@ -86,8 +91,7 @@ const MARQUEE = [
             alt=""
             width={760}
             height={1652}
-            loading="eager"
-            fetchpriority="high"
+            sizes={PHONE_SIZES}
           />
         </div>
         <div class="hero__phone hero__phone--r">
@@ -96,17 +100,17 @@ const MARQUEE = [
             alt=""
             width={760}
             height={1651}
-            loading="eager"
-            fetchpriority="high"
+            sizes={PHONE_SIZES}
           />
         </div>
         <div class="hero__phone hero__phone--c hero__poster">
           <img
-            src="/apps/gemgame/v252/01-combo.webp"
+            src={POSTER}
+            srcset={srcsetFor(POSTER, 760)}
+            sizes={PHONE_SIZES}
             alt=""
             width="760"
             height="1651"
-            fetchpriority="high"
           />
         </div>
       </div>
@@ -116,7 +120,7 @@ const MARQUEE = [
         <span><strong>Co-founder</strong> · INFLU</span>
       </div>
       <div class="hero__chip hero__chip--b">
-        <span class="hero__chip-k">{downloadsLabel}</span>
+        <span class="hero__chip-k" data-nuget-total-k>{downloadsLabel}</span>
         <span>NuGet downloads</span>
       </div>
       <div class="hero__chip hero__chip--c">
@@ -132,7 +136,9 @@ const MARQUEE = [
         STATS.map((stat, i) => (
           <div class="hero__stat intro" style={`--intro-delay: ${620 + i * 70}ms`}>
             <dt class="sr-only">{stat.label}</dt>
-            <dd class="hero__stat-value">{stat.value}</dd>
+            <dd class="hero__stat-value" data-nuget-total-k={stat.liveK ? "" : undefined}>
+              {stat.value}
+            </dd>
             <dd class="hero__stat-label" aria-hidden="true">
               {stat.label}
             </dd>

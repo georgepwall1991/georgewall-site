@@ -183,11 +183,11 @@ const now = new Date();
         <div class="entry__meta">
           {nuget && (
             <span class="entry__metaitem entry__downloads">
-              <strong>{formatCount(nuget.totalDownloads)}</strong> NuGet
+              <strong data-nuget={nuget.id}>{formatCount(nuget.totalDownloads)}</strong> NuGet
               downloads
             </span>
           )}
-          {nuget && <span class="entry__metaitem">v{nuget.version}</span>}
+          {nuget && <span class="entry__metaitem" data-nuget-version={nuget.id}>v{nuget.version}</span>}
           {repo?.language && (
             <span class="entry__metaitem">
               <span

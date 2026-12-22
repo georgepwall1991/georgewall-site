@@ -3,7 +3,8 @@
  *
  * The public search API is queried during a build, with a committed fallback so
  * an outage or rate limit can never stop the portfolio deploying. The fallback
- * values were refreshed on 9 August 2026.
+ * values were refreshed on 22 December 2026. The browser then refreshes the
+ * figures live (src/scripts/nuget-live.ts), so they stay current between deploys.
  */
 
 export interface NuGetPackage {
@@ -23,6 +24,9 @@ export const PACKAGE_IDS = [
   'CPMigrate',
   'HttpClient.Resilience.Analyzers',
   'NotifyGen',
+  'LinqContraband.Scan',
+  'DependencyInjection.Lifetime.Analyzers.Scan',
+  'HttpClient.Resilience.Analyzers.Scan',
 ] as const;
 
 export type PackageId = (typeof PACKAGE_IDS)[number];
@@ -30,57 +34,75 @@ export type PackageId = (typeof PACKAGE_IDS)[number];
 export const NUGET_FALLBACK: Record<PackageId, NuGetPackage> = {
   LinqContraband: {
     id: 'LinqContraband',
-    version: '5.7.52',
-    totalDownloads: 46772,
+    version: '5.18.0',
+    totalDownloads: 126438,
     url: 'https://www.nuget.org/packages/LinqContraband',
   },
   'DependencyInjection.Lifetime.Analyzers': {
     id: 'DependencyInjection.Lifetime.Analyzers',
-    version: '3.7.6',
-    totalDownloads: 32250,
+    version: '3.10.1',
+    totalDownloads: 60228,
     url: 'https://www.nuget.org/packages/DependencyInjection.Lifetime.Analyzers',
   },
   'CancelCop.Analyzer': {
     id: 'CancelCop.Analyzer',
-    version: '1.38.0',
-    totalDownloads: 38706,
+    version: '1.52.52',
+    totalDownloads: 60682,
     url: 'https://www.nuget.org/packages/CancelCop.Analyzer',
   },
   'AutoMapperAnalyzer.Analyzers': {
     id: 'AutoMapperAnalyzer.Analyzers',
-    version: '2.30.107',
-    totalDownloads: 25280,
+    version: '2.30.110',
+    totalDownloads: 29965,
     url: 'https://www.nuget.org/packages/AutoMapperAnalyzer.Analyzers',
   },
   ConfigContraband: {
     id: 'ConfigContraband',
-    version: '0.7.26',
-    totalDownloads: 5655,
+    version: '0.9.2',
+    totalDownloads: 8447,
     url: 'https://www.nuget.org/packages/ConfigContraband',
   },
   'ConfigContraband.Tool': {
     id: 'ConfigContraband.Tool',
-    version: '0.7.26',
-    totalDownloads: 4312,
+    version: '0.9.2',
+    totalDownloads: 7435,
     url: 'https://www.nuget.org/packages/ConfigContraband.Tool',
   },
   CPMigrate: {
     id: 'CPMigrate',
-    version: '3.57.2',
-    totalDownloads: 16850,
+    version: '4.4.0',
+    totalDownloads: 26432,
     url: 'https://www.nuget.org/packages/CPMigrate',
   },
   'HttpClient.Resilience.Analyzers': {
     id: 'HttpClient.Resilience.Analyzers',
-    version: '0.1.159',
-    totalDownloads: 14825,
+    version: '0.1.216',
+    totalDownloads: 29000,
     url: 'https://www.nuget.org/packages/HttpClient.Resilience.Analyzers',
   },
   NotifyGen: {
     id: 'NotifyGen',
-    version: '1.9.0',
-    totalDownloads: 797,
+    version: '2.2.1',
+    totalDownloads: 2678,
     url: 'https://www.nuget.org/packages/NotifyGen',
+  },
+  'LinqContraband.Scan': {
+    id: 'LinqContraband.Scan',
+    version: '5.18.0',
+    totalDownloads: 1126,
+    url: 'https://www.nuget.org/packages/LinqContraband.Scan',
+  },
+  'DependencyInjection.Lifetime.Analyzers.Scan': {
+    id: 'DependencyInjection.Lifetime.Analyzers.Scan',
+    version: '3.10.1',
+    totalDownloads: 870,
+    url: 'https://www.nuget.org/packages/DependencyInjection.Lifetime.Analyzers.Scan',
+  },
+  'HttpClient.Resilience.Analyzers.Scan': {
+    id: 'HttpClient.Resilience.Analyzers.Scan',
+    version: '0.1.216',
+    totalDownloads: 586,
+    url: 'https://www.nuget.org/packages/HttpClient.Resilience.Analyzers.Scan',
   },
 };
 

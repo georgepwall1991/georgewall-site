@@ -34,7 +34,7 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
       </div>
       <p class="section-head__lede">
         Roslyn analysers, source generators and CLIs that catch production bugs while the
-        code is still in the editor. {formatCount(totalDownloads)} downloads on NuGet so far.
+        code is still in the editor. <span data-nuget-total>{formatCount(totalDownloads)}</span> downloads on NuGet so far.
       </p>
     </header>
 
@@ -68,7 +68,9 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
         {
           proofs.map((e, i) => {
             const proof = e.proof!;
-            const flagged = 1;
+            // The line the fix changes: first index where before and after differ.
+            const changed = proof.before.findIndex((line, n) => line !== proof.after[n]);
+            const flagged = changed < 0 ? 0 : changed;
             return (
               <div
                 class="pg-panel"
@@ -130,8 +132,8 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
                 <div class="tool-lead__foot">
                   {e.package && (
                     <span class="tool-lead__stat">
-                      <strong>{formatCount(e.package.totalDownloads)}</strong> downloads ·
-                      v{e.package.version}
+                      <strong data-nuget={e.packageId}>{formatCount(e.package.totalDownloads)}</strong> downloads ·
+                      <span data-nuget-version={e.packageId}>v{e.package.version}</span>
                     </span>
                   )}
                   <span class="tool-lead__actions">
@@ -170,12 +172,13 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
                     {e.title}
                     <span class="tool-row__kind">{e.kicker.split("·").pop()?.trim()}</span>
                   </span>
-                  <span class="tool-row__count">
+                  <span class="tool-row__count" data-nuget={e.packageId}>
                     {formatCount(e.package!.totalDownloads)}
                   </span>
                   <span
                     class="tool-row__bar"
                     style={`--w: ${((e.package!.totalDownloads / max) * 100).toFixed(1)}%`}
+                    data-nuget-bar={e.packageId}
                     aria-hidden="true"
                   />
                 </a>
@@ -349,6 +352,7 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
   }
 
   .tool-lead {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
@@ -381,6 +385,7 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
 
   /* ----- Editor mock ----- */
   .editor {
+    container-type: inline-size;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: #0b0d12;
@@ -743,7 +748,7 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
     }
   }
 
-  @media (max-width: 620px) {
+  @container (max-width: 620px) {
     .pg-tab__name {
       display: none;
     }
@@ -871,6 +876,18 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
   @media (max-width: 980px) {
     .tools__grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Side by side only when both panes have room for a full line of code. */
+  @container (max-width: 600px) {
+    .editor__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editor__pane--after {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
   }
 

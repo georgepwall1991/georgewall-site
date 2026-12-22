@@ -20,7 +20,7 @@ export const SITE = {
 
 /** Short bio for structured data. The download figure comes from the build's NuGet fetch. */
 export function siteBio(downloadsLabel: string): string {
-  return `Co-founder of INFLU and full-stack engineer in London. I build .NET and React systems, iOS apps on the App Store, and Roslyn analysers with ${downloadsLabel} NuGet downloads.`;
+  return `Co-founder of INFLU and full-stack engineer in London, with 14 years building software for asset managers and investment banks. I build .NET and React systems, iOS apps on the App Store, and Roslyn analysers with ${downloadsLabel} NuGet downloads.`;
 }
 
 /**

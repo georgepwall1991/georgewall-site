@@ -8,15 +8,24 @@
  */
 import Device from "./Device.astro";
 import type { AppShot } from "../../data/apps";
+import { srcsetFor } from "../../lib/variants";
 
 interface Props {
   shot: AppShot;
   loading?: "lazy" | "eager";
   /** Pure decoration (the screen wall): images get empty alt text. */
   decorative?: boolean;
+  /** Rendered width hint for srcset. */
+  sizes?: string;
 }
 
-const { shot, loading = "lazy", decorative = false } = Astro.props;
+const {
+  shot,
+  loading = "lazy",
+  decorative = false,
+  sizes = "(max-width: 640px) 50vw, 300px",
+} = Astro.props;
+const srcset = srcsetFor(shot.src, shot.width);
 const alt = decorative ? "" : shot.alt;
 ---
 
@@ -25,6 +34,8 @@ const alt = decorative ? "" : shot.alt;
     <figure class="frame frame--poster">
       <img
         src={shot.src}
+        srcset={srcset}
+        sizes={srcset ? sizes : undefined}
         alt={alt}
         width={shot.width}
         height={shot.height}
@@ -47,6 +58,7 @@ const alt = decorative ? "" : shot.alt;
           height={shot.height}
           ink={shot.ink}
           loading={loading}
+          sizes={sizes}
         />
       </div>
     </figure>

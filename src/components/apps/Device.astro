@@ -5,6 +5,8 @@
  * full battery), so feed it captures from public/apps/clean/, whose own status
  * bars have been scrubbed by scripts/clean-status-bars.mjs.
  */
+import { srcsetFor } from "../../lib/variants";
+
 interface Props {
   src: string;
   /** Empty string when a surrounding element already describes the screen. */
@@ -15,9 +17,21 @@ interface Props {
   ink?: "light" | "dark";
   loading?: "lazy" | "eager";
   fetchpriority?: "high" | "auto";
+  /** Rendered width hint for srcset; phones are rarely wider than this. */
+  sizes?: string;
 }
 
-const { src, alt, width, height, ink = "light", loading = "lazy", fetchpriority } = Astro.props;
+const {
+  src,
+  alt,
+  width,
+  height,
+  ink = "light",
+  loading = "lazy",
+  fetchpriority,
+  sizes = "(max-width: 980px) 40vw, 260px",
+} = Astro.props;
+const srcset = srcsetFor(src, width);
 ---
 
 <div class={`device device--ink-${ink}`}>
@@ -29,6 +43,8 @@ const { src, alt, width, height, ink = "light", loading = "lazy", fetchpriority 
     <div class="device__screen">
       <img
         src={src}
+        srcset={srcset}
+        sizes={srcset ? sizes : undefined}
         alt={alt}
         width={width}
         height={height}
