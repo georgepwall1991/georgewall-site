@@ -41,7 +41,10 @@ export const SHOTS = {
 
 export const GUIDES = [
   { path: "/gemgame/how-to-play", label: "How to play" },
+  { path: "/gemgame/match-3-tips", label: "Match 3 tips" },
   { path: "/gemgame/no-ads", label: "No ads" },
+  { path: "/gemgame/match-3-without-ads", label: "Games without ads" },
+  { path: "/gemgame/no-time-limit", label: "No time limit" },
   { path: "/gemgame/offline", label: "Offline" },
   { path: "/gemgame/voiceover", label: "VoiceOver" },
   { path: "/gemgame/faq", label: "FAQ" },

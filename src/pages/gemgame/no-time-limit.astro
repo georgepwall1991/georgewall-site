@@ -1,0 +1,49 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import Shot from "../../components/gemgame/Shot.astro";
+import { SHOTS } from "../../data/gemgame";
+---
+
+<Guide
+  title="Match 3 With No Time Limit for iPhone: GemGame"
+  description="GemGame is a match 3 for iPhone with no time limit on any board. See how each mode works, which ones use lives, and the few places a clock does appear."
+  crumb="No time limit"
+  heading="A match 3 with no time limit"
+  lead="No board in GemGame has a countdown. You get a number of moves and can take a minute, or an afternoon, over each one."
+>
+  <h2>What limits you in each mode</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Mode</th><th scope="col">Uses lives?</th><th scope="col">How it works</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Campaign</th><td>Yes</td><td>55 levels, each with a set number of moves</td></tr>
+        <tr><th scope="row">Daily Star</th><td>No</td><td>One new board a day, the same for everyone</td></tr>
+        <tr><th scope="row">Relic Run</th><td>No</td><td>Five boards, with powers you choose. One loss ends the run</td></tr>
+        <tr><th scope="row">Weekend Gauntlet</th><td>No</td><td>Six boards. One loss ends the run</td></tr>
+        <tr><th scope="row">Jewel Lab</th><td>No</td><td>Free practice with special gems</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <Shot shot={SHOTS.board} alt="A GemGame campaign level showing 24 moves left and no clock" caption="The number at the top is moves left. Waiting never lowers it." />
+
+  <h2>Where a clock does show up</h2>
+  <ul>
+    <li><strong>Lives:</strong> you have five for the campaign. A win gives yours back, and a lost one takes 30 minutes to return.</li>
+    <li><strong>Daily Star:</strong> the board changes once a day, at midnight UTC.</li>
+    <li><strong>Weekend Gauntlet:</strong> it opens from Friday to Sunday, UTC.</li>
+  </ul>
+  <p>None of those hurry you while you’re looking at a board.</p>
+
+  <h2>Who this suits</h2>
+  <p>
+    It suits you if you like to plan, if you get interrupted a lot, or if a ticking clock takes the fun out of a puzzle.
+    It also helps if you play by ear, since exploring a board with <a href="/gemgame/voiceover">VoiceOver</a> takes
+    longer than looking at it.
+  </p>
+
+  <h2>Who it doesn’t suit</h2>
+  <p>
+    If you want no move limits either, GemGame’s campaign isn’t that. Some other games have an endless or zen mode, and
+    <a href="/gemgame/match-3-without-ads">this comparison</a> names two of them.
+  </p>
+</Guide>

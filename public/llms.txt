@@ -20,6 +20,9 @@ This site covers the software I have built: production systems, Roslyn analysers
 - [NoBooze](https://apps.apple.com/gb/app/nobooze/id6755612993): Private-by-default sobriety companion with a daily count, a free craving SOS with guided breathing, a plan for hard nights, journalling and support after a slip.
 - [GemGame](https://www.georgewall.uk/gemgame): Free match 3 puzzle for iPhone (iOS 18 or later) with no ads and no countdown clocks. 55 campaign levels across five worlds, a garden to restore, a free daily board, and core puzzles that play offline. Plays with VoiceOver. The game is in English. [App Store](https://apps.apple.com/app/id6761720994)
   - [How to play](https://www.georgewall.uk/gemgame/how-to-play): Special gems, combinations, obstacles, stars and booster costs.
+  - [Match 3 tips](https://www.georgewall.uk/gemgame/match-3-tips): Eight habits for hard levels, and what every pair of special gems does.
+  - [Match 3 games without ads, compared](https://www.georgewall.uk/gemgame/match-3-without-ads): Five iPhone games side by side on ads, cost and lives.
+  - [No time limit](https://www.georgewall.uk/gemgame/no-time-limit): Which modes use moves or lives, and why none has a countdown.
   - [No ads, and what it costs](https://www.georgewall.uk/gemgame/no-ads): What is free, how lives work, and optional purchases with prices.
   - [Offline play](https://www.georgewall.uk/gemgame/offline): What works without Wi-Fi and what needs a connection.
   - [Playing with VoiceOver](https://www.georgewall.uk/gemgame/voiceover): First swap, rotors, spoken hints and troubleshooting for blind players.
