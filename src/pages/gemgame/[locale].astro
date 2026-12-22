@@ -1,0 +1,11 @@
+---
+import Home from "../../components/gemgame/Home.astro";
+import { HOMES } from "../../data/gemgame";
+
+export function getStaticPaths() {
+  return HOMES.filter((h) => h.slug).map((copy) => ({ params: { locale: copy.slug }, props: { copy } }));
+}
+const { copy } = Astro.props;
+---
+
+<Home copy={copy} />

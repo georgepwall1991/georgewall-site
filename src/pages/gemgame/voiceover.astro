@@ -1,0 +1,63 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL } from "../../data/gemgame";
+---
+
+<Guide
+  title="A Match 3 Game You Can Play With VoiceOver on iPhone"
+  description="How to play GemGame, a free match 3 for iPhone, with VoiceOver: finding your way round the board, making a swap, rotors, spoken hints, and what to try if you get stuck."
+  crumb="VoiceOver"
+  heading="A match 3 you can play with VoiceOver"
+  lead="GemGame is a jewel-swapping puzzle that plays with VoiceOver. Every gem and obstacle has a spoken label, and you hear what each move did. The game has no ads, and speech is in English."
+>
+  <h2>Your first swap</h2>
+  <ol>
+    <li>Slide a finger over the board to hear each gem, or swipe right to go along the rows from the top left.</li>
+    <li>Double-tap a gem to select it.</li>
+    <li>Find a gem directly above, below, left or right of it, and double-tap that one to swap them.</li>
+    <li>Listen for the result. If the swap makes no match, you’re told why, and it doesn’t cost a move.</li>
+  </ol>
+  <p>Double-tap the selected gem again to cancel. Double-tap one further away to select that instead.</p>
+
+  <h2>How to find a match by ear</h2>
+  <p>
+    You’re listening for two gems of one color with a third that’s one step out of line. Going along a row, that sounds
+    like “red, red, blue”, with a red just above or below the blue. Swap the blue with that red and the three line up.
+  </p>
+  <p>
+    If a board has you stumped, buy a Hint for 20 coins. It names both gems to swap. Find “Current hint” near the top of
+    the board to hear it again without paying twice.
+  </p>
+
+  <h2>Getting around faster</h2>
+  <ul>
+    <li><strong>Rows and Columns:</strong> pick either in the VoiceOver rotor on the board, then swipe up or down to move that way.</li>
+    <li><strong>Special gems and Obstacles:</strong> these rotors jump straight to those cells.</li>
+    <li><strong>Hint gems:</strong> after you buy a Hint, this rotor jumps between its two gems.</li>
+    <li><strong>Board status:</strong> tells you the size of the board and what’s in the way.</li>
+    <li><strong>Last move:</strong> repeats what your last swap did.</li>
+  </ul>
+
+  <h2>Settings worth knowing</h2>
+  <ul>
+    <li><strong>Announce position first</strong> reads the row and column before the gem. It’s in GemGame’s Settings.</li>
+    <li><strong>Reduce Motion</strong> on your iPhone is respected in the game.</li>
+  </ul>
+
+  <h2>If you can’t find Continue after a win</h2>
+  <p>
+    Some VoiceOver players have found it hard to reach Continue on the results screen, because VoiceOver kept reading the
+    board behind it. One player’s tip is to tap near the top of the screen with four fingers, which moves you to the
+    first item, and swipe right from there. Please also check you’re on the latest version.
+  </p>
+
+  <h2>Tell me what’s wrong with it</h2>
+  <p>
+    Blind players’ reports have changed how the board, hints and moves are spoken. If something is slow, silent or
+    confusing, email <a href={`mailto:${GEMGAME_EMAIL}`}>{GEMGAME_EMAIL}</a> with your GemGame version and iOS version.
+  </p>
+  <p>
+    Players also share notes on the
+    <a href="https://www.applevis.com/apps/ios/games/gemgame-cozy-match-3-puzzle">GemGame page on AppleVis</a>.
+  </p>
+</Guide>

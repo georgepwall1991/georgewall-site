@@ -1,0 +1,26 @@
+---
+import { srcsetFor } from "../../lib/variants";
+import type { Shot } from "../../data/gemgame";
+interface Props {
+  shot: Shot;
+  alt: string;
+  caption?: string;
+  eager?: boolean;
+}
+const { shot, alt, caption, eager = false } = Astro.props;
+---
+
+<figure class="shot">
+  <img
+    src={shot.src}
+    srcset={srcsetFor(shot.src, shot.width)}
+    sizes="(max-width: 700px) 70vw, 300px"
+    width={shot.width}
+    height={shot.height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : undefined}
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

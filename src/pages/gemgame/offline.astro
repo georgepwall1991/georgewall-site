@@ -1,0 +1,49 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import Shot from "../../components/gemgame/Shot.astro";
+import { SHOTS } from "../../data/gemgame";
+---
+
+<Guide
+  title="Offline Match 3 for iPhone: What Works Without Wi-Fi"
+  description="Play a match 3 offline on iPhone. A feature-by-feature list of what GemGame does without Wi-Fi or data, what needs a connection, and what to do before a flight."
+  crumb="Offline"
+  heading="An offline match 3 for flights and dead zones"
+  lead="GemGame’s core puzzles run entirely on your iPhone. You can play in airplane mode, underground or abroad with data switched off."
+>
+  <h2>What needs a connection</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Works offline?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Campaign levels</th><td>Yes</td></tr>
+        <tr><th scope="row">Restoring the garden</th><td>Yes</td></tr>
+        <tr><th scope="row">Jewel Lab practice</th><td>Yes</td></tr>
+        <tr><th scope="row">Your saved progress</th><td>Yes, it’s stored on the phone</td></tr>
+        <tr><th scope="row">Game Center leaderboards</th><td>No</td></tr>
+        <tr><th scope="row">Buying or restoring purchases</th><td>No</td></tr>
+        <tr><th scope="row">Installing or updating</th><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Before you fly</h2>
+  <ol>
+    <li>Install or update GemGame while you have Wi-Fi.</li>
+    <li>Open it once and start a level, so you know it’s ready.</li>
+    <li>If you’ve moved to a new phone and own the Complete Collection, tap Restore Purchases before you leave.</li>
+  </ol>
+
+  <h2>Lives still count</h2>
+  <p>
+    Offline play uses the same lives as online play: five at most, one back every 30 minutes, and none lost when you win.
+    On a long flight, Jewel Lab is the one to open when you run out, because practice there costs nothing.
+  </p>
+  <Shot shot={SHOTS.board} alt="A GemGame campaign level with 24 moves and no countdown clock" caption="Levels count moves, not seconds, so you can put the phone down mid-level." />
+
+  <h2>Keep the app installed</h2>
+  <p>
+    Progress lives on your phone. Deleting GemGame deletes the save, and Restore Purchases brings back what you bought,
+    not the levels you cleared.
+  </p>
+</Guide>

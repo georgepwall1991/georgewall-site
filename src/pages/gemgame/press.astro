@@ -1,0 +1,61 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL, GEMGAME_NAME, GEMGAME_STORE, SHOTS } from "../../data/gemgame";
+
+const files: [string, string][] = [
+  [SHOTS.cascade.src, "Jewel board during a cascade"],
+  [SHOTS.specials.src, "Special gems in play"],
+  [SHOTS.guardian.src, "Boss level with the Aurora Watcher"],
+  [SHOTS.worlds.src, "World map, Heart of the Void"],
+  [SHOTS.gardenBefore.src, "Garden before restoration"],
+  [SHOTS.gardenAfter.src, "Garden after restoration"],
+  [SHOTS.dailyStar.src, "Daily Star result"],
+  [SHOTS.relicRun.src, "Relic Run draft"],
+];
+---
+
+<Guide
+  title="GemGame Press Kit: Facts, Screenshots and Contact"
+  description="Press kit for GemGame, a free match 3 puzzle for iPhone with no ads that plays with VoiceOver. Fact sheet, descriptions to quote, screenshots and developer contact."
+  crumb="Press kit"
+  heading="GemGame press kit"
+  lead="Everything here is free to use when you write about or stream GemGame. If you need something else, ask."
+>
+  <h2>Facts</h2>
+  <div class="table">
+    <table>
+      <tbody>
+        <tr><th scope="row">Name</th><td>{GEMGAME_NAME}</td></tr>
+        <tr><th scope="row">Developer</th><td>George Wall, working alone in London</td></tr>
+        <tr><th scope="row">Platform</th><td>iPhone, iOS 18 or later</td></tr>
+        <tr><th scope="row">Price</th><td>Free, no ads, optional purchases</td></tr>
+        <tr><th scope="row">Language</th><td>English</td></tr>
+        <tr><th scope="row">App Store</th><td><a href={GEMGAME_STORE}>apps.apple.com/app/id6761720994</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>In one sentence</h2>
+  <p>GemGame is a free match 3 puzzle for iPhone with no ads, offline core puzzles and a garden you restore with the stars you earn.</p>
+
+  <h2>In a paragraph</h2>
+  <p>
+    GemGame is a match 3 puzzle for iPhone made by one developer in London. Players swap jewels, combine special gems and
+    beat a guardian at the end of each of five worlds, then spend their stars restoring a garden. There are no ads and no
+    countdown clocks, and the core puzzles play offline. It also plays with VoiceOver: gems, obstacles, hints and move
+    results are spoken, and blind players’ reports have shaped how.
+  </p>
+
+  <h2>Screenshots</h2>
+  <p>Captured from the game. Some show progress earned later on, not a new save, and the scores are examples.</p>
+  <ul>
+    {files.map(([src, label]) => <li><a href={src}>{label}</a></li>)}
+    <li><a href="/apps/gemgame/icon-1024.png">App icon, 1024 pixels</a></li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>
+    George Wall, <a href={`mailto:${GEMGAME_EMAIL}`}>{GEMGAME_EMAIL}</a>. I’m happy to answer questions or show the game
+    being played with VoiceOver.
+  </p>
+</Guide>

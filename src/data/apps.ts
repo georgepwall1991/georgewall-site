@@ -108,23 +108,23 @@ export const PRIVATE_APPS: PrivateApp[] = [
     title: "GemGame: Cosy Match 3 Puzzle",
     kicker: "iOS game · Match-3 puzzle",
     status: "App Store",
-    release: "v2.5.2",
+    release: "v2.7.0",
     category: "game",
     theme: "gem",
     blurb:
       "My cosy match-3 game. Five magical worlds, a garden to bring back to life, a daily star board, Relic Runs and power gems that properly go off. No ads, and the core puzzles play offline.",
     stack: ["SpriteKit", "SwiftUI", "Game Center", "StoreKit 2"],
-    siteUrl: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/",
+    siteUrl: "https://www.georgewall.uk/gemgame",
     url: "https://apps.apple.com/gb/app/gemgame-cosy-match-3-puzzle/id6761720994",
     cta: "App Store",
     links: [
       {
         label: "Game info",
-        url: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/",
+        url: "https://www.georgewall.uk/gemgame",
       },
       {
         label: "FAQ",
-        url: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/faq/",
+        url: "https://www.georgewall.uk/gemgame/faq",
       },
       {
         label: "Support",

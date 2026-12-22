@@ -1,0 +1,33 @@
+---
+/** Frame for an English GemGame guide: heading, body, then the download link. */
+import GemGame from "../../layouts/GemGame.astro";
+import StoreLink from "./StoreLink.astro";
+import { GUIDES } from "../../data/gemgame";
+interface Props {
+  title: string;
+  description: string;
+  crumb: string;
+  heading: string;
+  lead: string;
+}
+const { title, description, crumb, heading, lead } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<GemGame title={title} description={description} crumb={crumb}>
+  <article class="guide">
+    <header>
+      <p class="crumb"><a href="/gemgame">GemGame</a></p>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+    </header>
+    <slot />
+  </article>
+  <section class="close">
+    <h2>Play GemGame</h2>
+    <StoreLink />
+    <ul class="guides">
+      {GUIDES.filter((g) => g.path !== here).map((g) => <li><a href={g.path}>{g.label}</a></li>)}
+    </ul>
+  </section>
+</GemGame>

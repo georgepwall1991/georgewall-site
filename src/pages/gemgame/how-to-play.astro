@@ -1,0 +1,70 @@
+---
+import Guide from "../../components/gemgame/Guide.astro";
+import Shot from "../../components/gemgame/Shot.astro";
+import { SHOTS } from "../../data/gemgame";
+---
+
+<Guide
+  title="How to Play GemGame: Special Gems, Combos and Stars"
+  description="How GemGame works: making striped, wrapped, rainbow and comet gems, combining them, clearing ice and chains, earning three stars, and what lives and boosters cost."
+  crumb="How to play"
+  heading="How to play GemGame"
+  lead="The rules take a minute. The special gems are where the good moves come from, so most of this page is about those."
+>
+  <h2>The basic move</h2>
+  <p>
+    Swap two gems that sit next to each other, up, down, left or right. If three or more of one color line up, they
+    clear, the gems above drop, and new ones fall in from the top. A swap that makes no match is undone and doesn’t cost
+    a move.
+  </p>
+  <p>
+    If the falling gems happen to match, that clears too, for free. Each step in the chain raises the multiplier:
+    ×1.5, then ×2, then ×2.5 and up. That’s why a match low on the board is often worth more than the same match at the
+    top.
+  </p>
+
+  <h2>Making special gems</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Match</th><th scope="col">You get</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">4 in a line</th><td>Striped</td><td>Clears a whole row or column, depending on the swipe that made it</td></tr>
+        <tr><th scope="row">5 in an L or T</th><td>Wrapped</td><td>Blasts a 3×3 area</td></tr>
+        <tr><th scope="row">5 in a line</th><td>Rainbow</td><td>Swap it with a color to clear every gem of that color</td></tr>
+        <tr><th scope="row">4 in a square</th><td>Comet</td><td>Flies at something your goal needs</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <Shot
+    shot={SHOTS.specials}
+    alt="GemGame board with a striped, a wrapped, a rainbow and a comet gem in play"
+    caption="Striped, wrapped and rainbow gems side by side in the fourth row, with a comet two rows below."
+  />
+
+  <h2>Combining two specials</h2>
+  <p>
+    Swap two special gems into each other for a much bigger blast than either makes alone. Two rainbows clear the whole
+    board. If you have one special and can see how to make another next to it, waiting a move is usually worth it.
+  </p>
+
+  <h2>Things in the way</h2>
+  <ul>
+    <li><strong>Ice:</strong> frozen gems can’t be swapped. Match beside the ice, or clear the gem on it, to crack a layer. Thick ice takes two.</li>
+    <li><strong>Chains:</strong> a chained gem can still be part of a match, but you can’t move it. Match beside it to break the chain.</li>
+    <li><strong>Guardians:</strong> match beside a boss to land a hit, once per move. It fights back as it weakens.</li>
+  </ul>
+
+  <h2>Getting three stars</h2>
+  <p>
+    Finishing the goal earns the first star. Score earns the other two. The level carries on after the goal is met, so
+    you can spend spare moves on more points, and any you leave unused add a bonus.
+  </p>
+
+  <h2>Lives, coins and boosters</h2>
+  <p>
+    A level costs one life, and winning gives it back. You hold up to five, and they refill one every 30 minutes.
+    Clearing levels earns coins. In a level, a hint costs 20 coins, a shuffle 30, a hammer 50 and three extra moves 75.
+    Your first undo in each level is free.
+  </p>
+  <p>If the board runs out of possible matches, it reshuffles itself and you lose nothing.</p>
+</Guide>
