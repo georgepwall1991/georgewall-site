@@ -1,6 +1,10 @@
 ---
 import { formatCount, formatThousandsPlus } from "../../lib/format";
 import Device from "../apps/Device.astro";
+import { srcsetFor } from "../../lib/variants";
+
+const POSTER = "/apps/gemgame/v252/01-combo.webp";
+const PHONE_SIZES = "(max-width: 980px) 36vw, 250px";
 
 interface Props {
   totalDownloads: number;
@@ -87,8 +91,7 @@ const MARQUEE = [
             alt=""
             width={760}
             height={1652}
-            loading="eager"
-            fetchpriority="high"
+            sizes={PHONE_SIZES}
           />
         </div>
         <div class="hero__phone hero__phone--r">
@@ -97,17 +100,17 @@ const MARQUEE = [
             alt=""
             width={760}
             height={1651}
-            loading="eager"
-            fetchpriority="high"
+            sizes={PHONE_SIZES}
           />
         </div>
         <div class="hero__phone hero__phone--c hero__poster">
           <img
-            src="/apps/gemgame/v252/01-combo.webp"
+            src={POSTER}
+            srcset={srcsetFor(POSTER, 760)}
+            sizes={PHONE_SIZES}
             alt=""
             width="760"
             height="1651"
-            fetchpriority="high"
           />
         </div>
       </div>
