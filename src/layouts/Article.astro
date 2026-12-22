@@ -63,7 +63,13 @@ const articleSchema = {
 };
 ---
 
-<Base title={title} description={description} schema={[articleSchema]}>
+<Base
+  title={title}
+  description={description}
+  schema={[articleSchema]}
+  image={`/og/writing-${slug}.png`}
+  imageAlt={title}
+>
   <SiteHeader />
   <main class="article" id="main-content">
     <article class="wrap article__wrap">

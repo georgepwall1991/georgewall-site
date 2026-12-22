@@ -12,6 +12,7 @@
     "astro": "astro",
     "test": "node --test \"test/*.test.mjs\"",
     "og": "node scripts/make-og.mjs",
+    "og:cards": "node scripts/make-og-cards.mjs",
     "shots": "node scripts/import-app-shots.mjs",
     "shots:clean": "node scripts/clean-status-bars.mjs",
     "snapshot": "node scripts/refresh-snapshot.mjs",
