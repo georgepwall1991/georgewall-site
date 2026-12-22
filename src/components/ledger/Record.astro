@@ -1,0 +1,278 @@
+---
+/**
+ * Track record (#about): the 14 years in asset management and investment
+ * banking, set as the one huge numeral on the page, then the disciplines and
+ * the stack. George named no employers, so none are listed.
+ */
+import { SITE } from "../../data/site";
+import { COLLABS, collabLinkRel } from "../../data/collabs";
+
+interface Props {
+  avatar: string;
+}
+const { avatar } = Astro.props;
+const [influ, dansu] = COLLABS;
+
+const disciplines = [
+  {
+    name: "Backend and distributed systems",
+    desc: "C# calculation engines and Kafka services using CQRS, event sourcing and the transactional outbox.",
+  },
+  {
+    name: "Frontend",
+    desc: "React and TypeScript for data-heavy trading tools, using RTK Query, AG Grid and Recharts.",
+  },
+  {
+    name: "Compile-time safety",
+    desc: "Roslyn analysers and source generators that catch known problems while code is being written.",
+  },
+  { name: "Product and iOS", desc: "SwiftUI apps taken from the first build through App Store review." },
+  { name: "Founder", desc: "Co-founder of INFLU, and a collaborator on the Dansu brand site and Shopify storefront." },
+];
+
+const stack = ["C#", ".NET", "Roslyn", "Kafka", "EF Core", "TypeScript", "React", "RTK Query", "Swift", "SwiftUI", "Rust", "Azure", "Docker"];
+---
+
+<section class="record" id="about" aria-labelledby="record-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="chapter__no">04 — Track record</p>
+      <h2 class="display chapter__title" id="record-title">
+        Where correctness is <em>not optional</em>.
+      </h2>
+    </header>
+
+    <div class="record__grid">
+      <div class="record__big reveal" aria-hidden="true">
+        <span class="record__num">14</span>
+        <span class="record__unit">years in asset management<br />and investment banking</span>
+      </div>
+
+      <div class="record__prose reveal">
+        <p class="record__lead">
+          I’m George. I’ve spent 14 years building software in {SITE.location} for asset
+          managers and investment banks: C# engines that price pension liabilities, Kafka
+          services, and frontends built from scratch with React and TypeScript. When the
+          numbers involve people’s pensions, correctness is not optional. That has shaped
+          the rest of my work.
+        </p>
+        <p>
+          I like owning the whole thing. That might mean the Kafka consumer, the C#
+          calculation engine, the React grid on top, or a SwiftUI app I take all the way
+          through App Store review. I also build the bits that stop mistakes repeating:
+          analysers, source generators and migration tools.
+        </p>
+        <p>
+          These days I also build companies. I co-founded
+          <a class="link link--on" href={influ.href} target="_blank" rel={collabLinkRel()}>{influ.anchor}</a>,
+          and I helped collaborate on
+          <a class="link link--on" href={dansu.href} target="_blank" rel={collabLinkRel()}>{dansu.anchor}</a>.
+        </p>
+        <blockquote class="record__quote">
+          “I’d rather catch a mistake in the editor than explain it in production.”
+        </blockquote>
+      </div>
+
+      <aside class="record__aside reveal">
+        <figure class="record__portrait">
+          <img src={avatar} alt="George Wall" width="160" height="160" loading="lazy" decoding="async" />
+          <figcaption>
+            <b>George Wall</b>
+            <span>{SITE.role}</span>
+          </figcaption>
+        </figure>
+        <ol class="record__disc">
+          {
+            disciplines.map((d, i) => (
+              <li>
+                <span class="record__disc-no tnum">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <b>{d.name}</b>
+                  <span>{d.desc}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <ul class="record__stack" aria-label="Working with">
+          {stack.map((s) => <li class="tag">{s}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .record {
+    padding-top: var(--section-gap);
+  }
+
+  .record__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 2.5rem;
+  }
+
+  .record__big {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    overflow: hidden;
+  }
+
+  .record__num {
+    font-size: clamp(10rem, 38vw, 34rem);
+    font-weight: 660;
+    letter-spacing: -0.09em;
+    line-height: 0.74;
+    margin-left: -0.06em;
+    color: var(--signal);
+  }
+
+  .record__unit {
+    font-size: clamp(1.2rem, 2.6vw, 2.4rem);
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    padding-bottom: 0.3em;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .record__num {
+        animation: num-slide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+      @keyframes num-slide {
+        from {
+          transform: translateX(-8%);
+          opacity: 0.2;
+        }
+      }
+    }
+  }
+
+  .record__prose {
+    grid-column: 1 / span 6;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+
+  .record__prose p + p {
+    margin-top: 1.1rem;
+  }
+
+  .record__prose .link {
+    white-space: normal;
+    color: var(--ink);
+  }
+
+  .record__lead {
+    color: var(--ink);
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .record__quote {
+    margin-top: 2rem;
+    padding: 1.25rem 0 0;
+    border-top: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.9rem);
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .record__aside {
+    grid-column: 8 / span 5;
+  }
+
+  .record__portrait {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .record__portrait img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  .record__portrait figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .record__portrait b {
+    font-size: 1.1rem;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .record__disc {
+    list-style: none;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .record__disc li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0.5rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .record__disc-no {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    padding-top: 0.25em;
+  }
+
+  .record__disc b {
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .record__disc li > span > span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .record__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    .record__prose,
+    .record__aside {
+      grid-column: 1 / -1;
+    }
+    .record__big {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

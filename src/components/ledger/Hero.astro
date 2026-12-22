@@ -1,0 +1,411 @@
+---
+/**
+ * Factsheet hero: the name set as large as the grid allows, a plain-spoken
+ * lede, and a key-figures table whose NuGet number is refreshed live.
+ * Below it, the reel: real product imagery drifting past.
+ */
+import { SITE } from "../../data/site";
+import { COLLABS, collabLinkRel } from "../../data/collabs";
+import { PRIVATE_APPS, LIVE_STATUS } from "../../data/apps";
+import { PACKAGE_IDS } from "../../data/nuget";
+import { formatCount } from "../../lib/format";
+import { srcsetFor } from "../../lib/variants";
+
+interface Props {
+  totalDownloads: number;
+}
+const { totalDownloads } = Astro.props;
+
+const influ = COLLABS[0];
+const live = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
+
+const letters = (word: string, offset: number) =>
+  [...word].map((ch, i) => ({ ch, d: (offset + i) * 38 }));
+const first = letters("George", 0);
+const last = letters("Wall", 7);
+
+// The reel interleaves store art with venture imagery so the first screen
+// shows the range of the work, not one product.
+const gem = PRIVATE_APPS.find((a) => a.name === "GemGame")!;
+const fleet = PRIVATE_APPS.find((a) => a.name === "Fleet Commander")!;
+const nobooze = PRIVATE_APPS.find((a) => a.name === "NoBooze")!;
+type Tile = { src: string; w: number; h: number; alt: string; label: string; kind: "phone" | "look" | "wide" };
+const shot = (app: typeof gem, i: number): Tile => ({
+  src: app.screenshots[i].src,
+  w: app.screenshots[i].width,
+  h: app.screenshots[i].height,
+  alt: app.screenshots[i].alt,
+  label: app.name,
+  kind: "phone",
+});
+const look = (i: number): Tile => ({
+  src: influ.gallery[i].src,
+  w: 560,
+  h: 746,
+  alt: influ.gallery[i].alt,
+  label: "INFLU",
+  kind: "look",
+});
+const tiles: Tile[] = [
+  shot(gem, 0),
+  look(0),
+  shot(fleet, 0),
+  { src: "/ventures/dansu/towels.webp", w: 1800, h: 1200, alt: COLLABS[1].gallery[0].alt, label: "Dansu", kind: "wide" },
+  shot(nobooze, 0),
+  look(1),
+  shot(gem, 2),
+  shot(fleet, 3),
+  look(3),
+  shot(nobooze, 1),
+];
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap hero__wrap">
+    <div class="hero__meta" aria-hidden="true">
+      <span>Portfolio of {SITE.name}</span>
+      <span>{SITE.location}, GB</span>
+      <span class="hero__meta-hide">Engineer · Founder</span>
+      <span class="hero__meta-live"><span class="live-dot"></span> Figures live</span>
+    </div>
+
+    <h1 class="hero__name" id="hero-name">
+      <span class="sr-only">George Wall, co-founder of INFLU and full-stack engineer in London</span>
+      <span class="hero__line" aria-hidden="true">
+        {first.map((l) => <span class="hero__ch" style={`--d:${l.d}ms`}>{l.ch}</span>)}
+      </span>
+      <span class="hero__line hero__line--2" aria-hidden="true">
+        {last.map((l) => <span class="hero__ch" style={`--d:${l.d}ms`}>{l.ch}</span>)}
+        <span class="hero__ch hero__dot" style="--d:450ms">.</span>
+      </span>
+    </h1>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__lede">
+          I spent <strong>14 years</strong> building software inside asset managers and
+          investment banks. Now I build my own products. I co-founded
+          <a class="link link--on" href={influ.href} target="_blank" rel={collabLinkRel()}>INFLU</a>,
+          ship <a class="link link--on" href="#apps">iOS apps</a> to the App Store and write
+          <a class="link link--on" href="#tools">.NET analysers</a> that catch bugs before they ship.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#ventures">See the work <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <dl class="facts" aria-label="Key figures">
+        <div class="facts__row">
+          <dt>Role</dt>
+          <dd>Co-founder, INFLU</dd>
+        </div>
+        <div class="facts__row">
+          <dt>Track record</dt>
+          <dd><b class="tnum">14</b> yrs · asset management &amp; investment banks</dd>
+        </div>
+        <div class="facts__row">
+          <dt>On the App Store</dt>
+          <dd><b class="tnum">{live.length}</b> apps · {live.map((a) => a.name).join(", ")}</dd>
+        </div>
+        <div class="facts__row facts__row--hot">
+          <dt><span class="live-dot" aria-hidden="true"></span> NuGet downloads</dt>
+          <dd><b class="tnum" data-nuget-total>{formatCount(totalDownloads)}</b> across {PACKAGE_IDS.length} packages</dd>
+        </div>
+        <div class="facts__row">
+          <dt>Stack</dt>
+          <dd>C# · .NET · React · TypeScript · Swift</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="reel" aria-label="Product imagery">
+    <div class="reel__track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="reel__list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {tiles.map((t) => (
+              <li class={`reel__tile reel__tile--${t.kind}`}>
+                <img
+                  src={t.src}
+                  srcset={srcsetFor(t.src, t.w)}
+                  sizes={t.kind === "wide" ? "420px" : "200px"}
+                  width={t.w}
+                  height={t.h}
+                  alt={copy === 1 ? "" : t.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="reel__label">{t.label}</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .hero__wrap {
+    container-type: inline-size;
+  }
+
+  .hero__meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .hero__meta-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    justify-self: end;
+  }
+
+  /* The name fills the column: 18.4cqi sets "George" edge to edge. */
+  .hero__name {
+    margin-top: clamp(0.5rem, 1.5vw, 1.25rem);
+    font-weight: 640;
+    font-size: clamp(4.5rem, 21.5cqi, 21rem);
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+    margin-left: -0.055em;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.04em 0.09em;
+    white-space: nowrap;
+  }
+
+  .hero__line--2 {
+    text-align: right;
+    margin-top: -0.06em;
+  }
+
+  .hero__ch {
+    display: inline-block;
+  }
+
+  .hero__dot {
+    color: var(--signal);
+  }
+
+  :global(.js) .hero__ch {
+    transform: translateY(105%);
+    animation: ch-rise 1s var(--ease-out) forwards;
+    animation-delay: calc(var(--d) + 80ms);
+  }
+
+  @keyframes ch-rise {
+    to {
+      transform: none;
+    }
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 2.25rem;
+    margin-top: clamp(1.5rem, 3.5vw, 3rem);
+    padding-top: clamp(1.25rem, 2.5vw, 2rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .hero__copy {
+    grid-column: 1 / span 6;
+  }
+
+  .hero__lede {
+    font-size: clamp(1.2rem, 1rem + 0.9vw, 1.75rem);
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    font-weight: 440;
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+
+  .hero__lede strong {
+    font-weight: 620;
+  }
+
+  .hero__lede .link {
+    white-space: normal;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  .facts {
+    grid-column: 8 / span 5;
+    align-self: start;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .facts__row {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.72rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .facts dd {
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+
+  .facts dd b {
+    font-weight: 620;
+    color: var(--ink);
+    font-size: 1.15em;
+    letter-spacing: -0.02em;
+  }
+
+  .facts__row--hot dd b {
+    color: var(--signal-text);
+  }
+
+  /* ----- Reel ----- */
+  .reel {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .reel__track {
+    display: flex;
+    width: max-content;
+    animation: reel 80s linear infinite;
+  }
+
+  .reel:hover .reel__track {
+    animation-play-state: paused;
+  }
+
+  .reel__list {
+    display: flex;
+    gap: clamp(0.6rem, 1.2vw, 1rem);
+    padding-right: clamp(0.6rem, 1.2vw, 1rem);
+    list-style: none;
+  }
+
+  .reel__tile {
+    position: relative;
+    height: clamp(260px, 30vw, 400px);
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--paper-sunk);
+  }
+
+  .reel__tile img {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+  }
+
+  .reel__tile--phone {
+    border-radius: clamp(14px, 1.8vw, 22px);
+  }
+
+  .reel__tile--wide img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .reel__label {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.25em 0.55em;
+    border-radius: 4px;
+    background: rgba(10, 10, 10, 0.72);
+    color: #f2f0ea;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+
+  @keyframes reel {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__copy,
+    .facts {
+      grid-column: 1 / -1;
+    }
+    .hero__meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .hero__meta-hide {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__meta {
+      grid-template-columns: 1fr 1fr;
+    }
+    .hero__meta > :first-child {
+      display: none;
+    }
+    .facts__row {
+      grid-template-columns: 8rem 1fr;
+    }
+    .hero__name {
+      font-size: 27cqi;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__ch {
+      transform: none;
+      animation: none;
+    }
+    .reel {
+      overflow-x: auto;
+    }
+    .reel__track {
+      animation: none;
+    }
+  }
+</style>

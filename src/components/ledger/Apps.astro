@@ -1,0 +1,465 @@
+---
+/**
+ * Apps, on a carbon band. Each live app gets a meta column and a rail of its
+ * full store gallery (scroll-snap, keyboard scrollable, prev/next buttons
+ * with JS). Lab builds sit in a short strip underneath.
+ */
+import { PRIVATE_APPS, LIVE_STATUS } from "../../data/apps";
+import { srcsetFor } from "../../lib/variants";
+
+const live = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS && a.featured !== false);
+const lab = PRIVATE_APPS.filter((a) => a.featured === false);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+---
+
+<section class="apps" id="apps" aria-labelledby="apps-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="chapter__no">02 — Apps</p>
+      <h2 class="display chapter__title" id="apps-title">
+        {live.length} apps, <em>live</em> on the App&nbsp;Store.
+      </h2>
+      <p class="chapter__lede">
+        Designed, built and taken through App Store review by me. Every frame below is the
+        real store art.
+      </p>
+    </header>
+
+    <ol class="apps__list">
+      {
+        live.map((app, n) => (
+          <li class="app reveal" aria-labelledby={`app-${slug(app.name)}`}>
+            <div class="app__meta">
+              <p class="app__no tnum">{String(n + 1).padStart(2, "0")}</p>
+              {app.icon && (
+                <img
+                  class="app__icon"
+                  src={app.icon}
+                  width="64"
+                  height="64"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <h3 class="app__title" id={`app-${slug(app.name)}`}>{app.name}</h3>
+              <p class="app__kicker">
+                {app.kicker} <span class="app__ver">{app.release}</span>
+              </p>
+              <p class="app__blurb">{app.blurb}</p>
+              <ul class="app__stack" aria-label="Built with">
+                {app.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              <div class="app__actions">
+                {app.url && (
+                  <a class="btn btn--light" href={app.url} target="_blank" rel="noopener">
+                    Get it on the App Store <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {app.siteUrl && (
+                  <a class="app__link" href={app.siteUrl} target="_blank" rel="noopener">
+                    {app.links?.[0]?.label ?? "Website"} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="rail" data-rail>
+              <ul
+                class="rail__track"
+                tabindex="0"
+                aria-label={`${app.name} App Store screenshots`}
+              >
+                {app.screenshots.map((s, i) => (
+                  <li class={`rail__item rail__item--${s.kind}`}>
+                    <img
+                      src={s.src}
+                      srcset={srcsetFor(s.src, s.width)}
+                      sizes="(max-width: 700px) 62vw, 250px"
+                      width={s.width}
+                      height={s.height}
+                      alt={s.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="rail__cap">
+                      <span class="tnum">{String(i + 1).padStart(2, "0")}</span>
+                      {s.kind === "screen" ? s.headline : s.caption}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div class="rail__nav" hidden>
+                <button type="button" class="rail__btn" data-dir="-1" aria-label={`Previous ${app.name} screenshots`}>←</button>
+                <button type="button" class="rail__btn" data-dir="1" aria-label={`Next ${app.name} screenshots`}>→</button>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      lab.length > 0 && (
+        <div class="lab reveal">
+          <p class="lab__head">In the lab</p>
+          <ul class="lab__list">
+            {lab.map((app) => (
+              <li class="lab__item">
+                <img
+                  src={app.screenshots[0].src}
+                  srcset={srcsetFor(app.screenshots[0].src, app.screenshots[0].width)}
+                  sizes="90px"
+                  width={app.screenshots[0].width}
+                  height={app.screenshots[0].height}
+                  alt={app.screenshots[0].alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <p class="lab__status">{app.status} · {app.release}</p>
+                  <h3 class="lab__title">{app.title}</h3>
+                  <p class="lab__blurb">{app.blurb}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .apps {
+    margin-top: var(--section-gap);
+    padding-block: var(--section-gap);
+    background: var(--night);
+    color: var(--night-ink);
+    --ink: var(--night-ink);
+    --ink-soft: var(--night-soft);
+    --ink-faint: #8a8880;
+    --rule: var(--night-rule);
+    --rule-strong: rgba(237, 235, 229, 0.24);
+    --signal-text: #93a0ff;
+    --paper: var(--night);
+  }
+
+  .apps__list {
+    list-style: none;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 1.75rem;
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .app__meta {
+    grid-column: 1 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app__no {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+  }
+
+  .app__icon {
+    margin-top: 1rem;
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+
+  .app__title {
+    margin-top: 1rem;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 640;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+  }
+
+  .app__kicker {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .app__ver {
+    color: #3ddc84;
+  }
+
+  .app__blurb {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+
+  .app__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    list-style: none;
+  }
+
+  .app__stack li {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.3em 0.55em;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    color: var(--ink-soft);
+  }
+
+  .app__actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+
+  .btn--light {
+    background: var(--night-ink);
+    color: var(--night);
+    border-color: var(--night-ink);
+  }
+
+  .app__link {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .app__link:hover {
+    color: var(--ink);
+  }
+
+  /* ----- Rail ----- */
+  .rail {
+    grid-column: 5 / span 8;
+    position: relative;
+    min-width: 0;
+  }
+
+  .rail__track {
+    display: flex;
+    gap: clamp(0.6rem, 1.2vw, 1rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    list-style: none;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule-strong) transparent;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail__track:focus-visible {
+    outline-offset: 6px;
+  }
+
+  .rail__item {
+    flex: none;
+    width: clamp(190px, 17vw, 250px);
+    scroll-snap-align: start;
+  }
+
+  .rail__item img {
+    width: 100%;
+    height: auto;
+    border-radius: clamp(14px, 1.6vw, 22px);
+    background: var(--night-raised);
+  }
+
+  .rail__item--screen img {
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+
+  .rail__cap {
+    display: flex;
+    gap: 0.6em;
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  .rail__cap .tnum {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    padding-top: 0.1em;
+  }
+
+  .rail__nav {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+
+  .rail__nav[hidden] {
+    display: none;
+  }
+
+  .rail__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-strong);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .rail__btn:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--night);
+  }
+
+  .rail__btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* ----- Lab ----- */
+  .lab {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1.25rem;
+    border-top: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .lab__head {
+    grid-column: 1 / span 4;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .lab__list {
+    grid-column: 5 / span 8;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .lab__item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .lab__item img {
+    width: 72px;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .lab__status {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #3ddc84;
+  }
+
+  .lab__title {
+    margin-top: 0.3rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lab__blurb {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 1000px) {
+    .app__meta,
+    .rail,
+    .lab__head,
+    .lab__list {
+      grid-column: 1 / -1;
+    }
+    .lab__list {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .rail__item {
+      width: 62vw;
+    }
+    .rail__track {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    .lab__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Prev/next buttons for each rail; they step one viewport of frames.
+  document.querySelectorAll<HTMLElement>("[data-rail]").forEach((rail) => {
+    const track = rail.querySelector<HTMLElement>(".rail__track")!;
+    const nav = rail.querySelector<HTMLElement>(".rail__nav")!;
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>(".rail__btn");
+    nav.hidden = false;
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      nav.hidden = max <= 0;
+    };
+    nav.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".rail__btn");
+      if (!btn) return;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollBy({
+        left: Number(btn.dataset.dir) * track.clientWidth * 0.85,
+        behavior: reduce ? "auto" : "smooth",
+      });
+    });
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
+  });
+</script>

@@ -1,11 +1,11 @@
 ---
-// Self-hosted variable fonts (no external requests, no Google Fonts beacon).
-// Fraunces: the italic accent keeps the full build (optical size, softness and
-// wonk axes); upright text only needs optical size, which halves its download.
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/fraunces/full-italic.css";
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/jetbrains-mono";
+// Self-hosted variable fonts (no external requests). Two files on the critical
+// path: Geist (29K latin) for every word and Geist Mono (23K) for the figures.
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
+// Preloaded so the giant hero name doesn't reflow when the font arrives.
+import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
@@ -33,8 +33,8 @@ const {
   title = "George Wall | Co-founder of INFLU and full-stack engineer",
   description = `George Wall is the co-founder of INFLU, a fashion intelligence platform, and a London full-stack engineer with 14 years in asset management and investment banking. He ships iOS apps, helped collaborate on Dansu and writes .NET analysers with ${downloadsLabel} downloads.`,
   schema = [],
-  image = "/og/home-v2.png",
-  imageAlt = "George Wall: I build products people actually use. Co-founder of INFLU, 14 years in asset management and investment banks.",
+  image = "/og/home-v3.png",
+  imageAlt = "George Wall. Co-founder of INFLU, 14 years in asset management and investment banks, NuGet downloads and three apps on the App Store.",
 } = Astro.props;
 
 const SITE_URL = "https://www.georgewall.uk";
@@ -83,6 +83,8 @@ const jsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistMonoLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Resource hints: the portrait image and the live archive both hit GitHub. -->
     <link
@@ -96,7 +98,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="George Wall" />
-    <meta name="theme-color" content="#08090b" data-theme-colour />
+    <meta name="theme-color" content="#edebe5" data-theme-colour />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -131,11 +133,12 @@ const jsonLd = {
         // Mark JS as available so reveal-on-scroll hidden states apply only here.
         document.documentElement.classList.add("js");
         try {
-          // Dark is the house default; light is an explicit choice.
-          const stored = localStorage.getItem("atlas-theme");
-          document.documentElement.dataset.theme = stored ?? "dark";
+          // An explicit choice wins; otherwise follow the system setting.
+          const stored = localStorage.getItem("ledger-theme");
+          const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = stored ?? system;
         } catch (_) {
-          document.documentElement.dataset.theme = "dark";
+          document.documentElement.dataset.theme = "light";
         }
       })();
     </script>

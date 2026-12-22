@@ -162,7 +162,13 @@ import Colophon from "../components/Colophon.astro";
     font-family: var(--font-sans);
   }
 
-  /* The editor is always dark, so the ghost buttons need light ink here. */
+  /* The editor is always dark, so its buttons need light ink here. */
+  .nf__actions .btn:not(.btn--ghost) {
+    background: #edebe5;
+    color: #0d0d0f;
+    border-color: #edebe5;
+  }
+
   .nf__actions .btn--ghost {
     color: #e6e3db;
     border-color: rgba(255, 255, 255, 0.18);

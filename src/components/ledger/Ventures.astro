@@ -1,0 +1,323 @@
+---
+/**
+ * Ventures. INFLU (co-founder) and Dansu (collaborator). Outbound links are
+ * dofollow by design: rel comes from collabLinkRel(), never nofollow.
+ */
+import { COLLABS, collabLinkRel } from "../../data/collabs";
+import { srcsetFor } from "../../lib/variants";
+
+const [influ, dansu] = COLLABS;
+const looks = influ.gallery.slice(0, 4);
+---
+
+<section class="ventures" id="ventures" aria-labelledby="ventures-title">
+  <div class="wrap">
+    <header class="chapter reveal">
+      <p class="chapter__no">01 — Ventures</p>
+      <h2 class="display chapter__title" id="ventures-title">
+        Companies I <em>build</em> with.
+      </h2>
+    </header>
+
+    <article class="venture venture--influ reveal" aria-labelledby="v-influ">
+      <div class="venture__media venture__looks">
+        {
+          looks.map((l, i) => (
+            <figure class="look" style={`--i:${i}`}>
+              <img
+                src={l.src}
+                srcset={srcsetFor(l.src, 560)}
+                sizes="(max-width: 900px) 45vw, 18vw"
+                width="560"
+                height="746"
+                alt={l.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              {i === 1 && (
+                <figcaption class="look__score">
+                  <span class="look__score-k">{influ.scene.metricLabel}</span>
+                  <span class="look__score-v tnum">{influ.scene.metricValue}</span>
+                  <span class="look__score-s">{influ.scene.status} ↗</span>
+                </figcaption>
+              )}
+            </figure>
+          ))
+        }
+      </div>
+      <div class="venture__body">
+        <p class="venture__role"><span>{influ.role}</span> {influ.kicker}</p>
+        <h3 class="venture__title" id="v-influ">{influ.title}</h3>
+        <p class="venture__blurb">{influ.blurb}</p>
+        <dl class="venture__facts">
+          {influ.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn" href={influ.href} target="_blank" rel={collabLinkRel()}>
+          {influ.cta} <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="venture venture--dansu reveal" aria-labelledby="v-dansu">
+      <div class="venture__body">
+        <p class="venture__role"><span>{dansu.role}</span> {dansu.kicker}</p>
+        <h3 class="venture__title" id="v-dansu">{dansu.title}</h3>
+        <p class="venture__blurb">{dansu.blurb}</p>
+        <dl class="venture__facts">
+          {dansu.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn btn--ghost" href={dansu.href} target="_blank" rel={collabLinkRel()}>
+          {dansu.cta} <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="venture__media venture__dansu">
+        {
+          dansu.gallery.map((g, i) => (
+            <img
+              class={`dansu__img dansu__img--${i}`}
+              src={g.src}
+              srcset={srcsetFor(g.src, i === 0 ? 1800 : 1600)}
+              sizes="(max-width: 900px) 92vw, 55vw"
+              width={i === 0 ? 1800 : 1600}
+              height={i === 0 ? 1200 : 900}
+              alt={g.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .ventures {
+    padding-top: var(--section-gap);
+  }
+
+  .venture {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+    row-gap: 2rem;
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .venture__media {
+    grid-column: 1 / span 7;
+  }
+
+  .venture__body {
+    grid-column: 9 / span 4;
+  }
+
+  .venture--dansu .venture__body {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .venture--dansu .venture__media {
+    grid-column: 6 / span 7;
+  }
+
+  .venture__role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .venture__role span {
+    padding: 0.3em 0.6em;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .venture--influ .venture__role span {
+    background: var(--signal);
+    color: #fff;
+  }
+
+  .venture__title {
+    margin-top: 1rem;
+    font-size: clamp(3.2rem, 7vw, 6.5rem);
+    font-weight: 660;
+    letter-spacing: -0.065em;
+    line-height: 0.9;
+  }
+
+  .venture__blurb {
+    margin-top: 1.1rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 44ch;
+  }
+
+  .venture__facts {
+    margin-block: 1.5rem 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .venture__facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.92rem;
+  }
+
+  .venture__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .venture__facts dd {
+    text-align: right;
+  }
+
+  /* INFLU: four looks in a staggered row, like a contact sheet. */
+  .venture__looks {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 0.85rem);
+  }
+
+  .look {
+    position: relative;
+    margin-top: var(--drop, 0);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--paper-sunk);
+  }
+
+  .look:nth-child(2) {
+    --drop: 3rem;
+  }
+  .look:nth-child(3) {
+    --drop: 1.25rem;
+  }
+  .look:nth-child(4) {
+    --drop: 4.25rem;
+  }
+
+  .look img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .look:hover img {
+    transform: scale(1.04);
+  }
+
+  .look__score {
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.55rem 0.65rem;
+    border-radius: 6px;
+    background: rgba(12, 12, 14, 0.78);
+    color: #f2f0ea;
+    backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .look__score-v {
+    grid-row: span 2;
+    align-self: center;
+    font-family: var(--font-sans);
+    font-size: 1.9rem;
+    font-weight: 620;
+    letter-spacing: -0.04em;
+  }
+
+  .look__score-s {
+    color: #3ddc84;
+  }
+
+  /* Dansu: the towels lead, the campaign art overlaps its corner. */
+  .venture__dansu {
+    position: relative;
+    padding-bottom: 12%;
+  }
+
+  .dansu__img {
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+  }
+
+  .dansu__img--0 {
+    width: 82%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .dansu__img--1 {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 6px solid var(--paper);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 900px) {
+    .venture__media,
+    .venture__body,
+    .venture--dansu .venture__body,
+    .venture--dansu .venture__media {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .venture--dansu .venture__media {
+      grid-row: 1;
+    }
+    .venture__looks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .look {
+      --drop: 0 !important;
+    }
+    .look:nth-child(even) {
+      transform: translateY(1.5rem);
+    }
+    .venture__looks {
+      padding-bottom: 1.5rem;
+    }
+  }
+</style>
