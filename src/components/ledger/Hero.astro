@@ -313,7 +313,8 @@ const tiles: Tile[] = [
     animation: reel 80s linear infinite;
   }
 
-  .reel:hover .reel__track {
+  .reel:hover .reel__track,
+  .reel:focus-within .reel__track {
     animation-play-state: paused;
   }
 
