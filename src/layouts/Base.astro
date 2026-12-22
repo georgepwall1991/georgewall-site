@@ -9,6 +9,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import CommandPalette from "../components/CommandPalette.astro";
 import { SITE, SOCIALS, siteBio } from "../data/site";
 import { getNuGetPackages, totalNuGetDownloads } from "../data/nuget";
 import { formatThousandsPlus } from "../lib/format";
@@ -116,6 +117,7 @@ const jsonLd = {
     />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
 
     <!-- Flash-free theme: resolve before first paint. -->
     <script is:inline>
@@ -137,6 +139,7 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <slot />
+    <CommandPalette />
     <Analytics />
     <SpeedInsights />
   </body>

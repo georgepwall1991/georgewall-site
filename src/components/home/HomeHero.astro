@@ -35,6 +35,7 @@ const MARQUEE = [
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__spot" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="kicker intro" style="--intro-delay: 80ms">
@@ -152,6 +153,53 @@ const MARQUEE = [
   </div>
 </section>
 
+<script>
+  // Cursor-driven depth: the phone fan tilts toward the pointer, the chips
+  // drift and a torch lights the grid. Fine pointers only, no reduced motion.
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (hero && fine && !still) {
+    const stage = hero.querySelector<HTMLElement>(".hero__stage");
+    const root = document.documentElement;
+    let frame = 0;
+    let last: PointerEvent | null = null;
+
+    const paint = () => {
+      frame = 0;
+      if (!last || !stage) return;
+      const box = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${last.clientX - box.left}px`);
+      hero.style.setProperty("--my", `${last.clientY - box.top}px`);
+
+      const s = stage.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((last.clientX - s.left) / s.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((last.clientY - s.top) / s.height) * 2 - 1));
+      stage.style.setProperty("--ry", `${(nx * 9).toFixed(2)}deg`);
+      stage.style.setProperty("--rx", `${(-ny * 7).toFixed(2)}deg`);
+      stage.style.setProperty("--px", nx.toFixed(3));
+      stage.style.setProperty("--py", ny.toFixed(3));
+      stage.style.setProperty("--gx", `${(50 + nx * 45).toFixed(1)}%`);
+      stage.style.setProperty("--gy", `${(30 + ny * 40).toFixed(1)}%`);
+      stage.style.setProperty("--glare", "1");
+    };
+
+    hero.addEventListener("pointermove", (e) => {
+      last = e;
+      root.classList.add("hero-tracking");
+      if (!frame) frame = requestAnimationFrame(paint);
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      root.classList.remove("hero-tracking");
+      last = null;
+      if (!stage) return;
+      for (const k of ["--rx", "--ry", "--px", "--py", "--glare"]) stage.style.removeProperty(k);
+    });
+  }
+</script>
+
 <style>
   .hero {
     position: relative;
@@ -246,9 +294,71 @@ const MARQUEE = [
     height: clamp(460px, 52vw, 680px);
   }
 
+  .hero__stage {
+    perspective: 1600px;
+  }
+
   .hero__fan {
     position: absolute;
     inset: 0;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.7s var(--ease);
+    will-change: transform;
+  }
+
+  :global(html.hero-tracking) .hero__fan {
+    transition: transform 0.18s linear;
+  }
+
+  /* Light catching the glass as the fan tilts. */
+  .hero__poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9% / 4.15%;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 0%),
+      rgba(255, 255, 255, 0.22),
+      transparent 45%
+    );
+    mix-blend-mode: overlay;
+    opacity: var(--glare, 0);
+    transition: opacity 0.5s var(--ease);
+    pointer-events: none;
+  }
+
+  .hero__chip {
+    translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 10px);
+    transition: translate 0.5s var(--ease);
+  }
+
+  /* A torch over the blueprint grid that follows the cursor. */
+  .hero__spot {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 91, 55, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 91, 55, 0.35) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(
+      circle 260px at var(--mx, 50%) var(--my, 50%),
+      #000,
+      transparent 75%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle 260px at var(--mx, 50%) var(--my, 50%),
+      #000,
+      transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+
+  :global(html.hero-tracking) .hero__spot {
+    opacity: 0.5;
   }
 
   .hero__phone {
@@ -442,6 +552,14 @@ const MARQUEE = [
     .marquee__track,
     .hero__chip {
       animation: none;
+    }
+
+    .hero__fan {
+      transform: none;
+    }
+
+    .hero__spot {
+      display: none;
     }
   }
 
