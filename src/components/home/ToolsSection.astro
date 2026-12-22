@@ -15,8 +15,8 @@ interface Props {
 
 const { entries, totalDownloads } = Astro.props;
 
-const lead = entries.find((e) => e.proof)!;
-const proof = lead.proof!;
+// Every package with an evidence panel becomes a tab in the playground.
+const proofs = entries.filter((e) => e.proof);
 const ranked = entries
   .filter((e) => e.package)
   .sort((a, b) => b.package!.totalDownloads - a.package!.totalDownloads);
@@ -39,67 +39,117 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
     </header>
 
     <div class="tools__grid">
-      <article class="tool-lead reveal" aria-labelledby="tool-lead-title">
-        <div class="tool-lead__top">
-          <p class="tool-lead__kicker">{lead.kicker}</p>
-          <h3 class="tool-lead__title" id="tool-lead-title">{lead.title}</h3>
-          <p class="tool-lead__blurb">{lead.blurb}</p>
-        </div>
-
-        <div class="editor" role="img" aria-label={`${proof.diagnostic}: ${proof.problem}`}>
-          <div class="editor__bar" aria-hidden="true">
-            <span class="editor__dots"><i></i><i></i><i></i></span>
-            <span class="editor__file">{proof.file}</span>
-            <span class="editor__badge">{proof.diagnostic}</span>
-          </div>
-          <div class="editor__body" aria-hidden="true">
-            <div class="editor__pane editor__pane--before">
-              <p class="editor__label">Before</p>
-              {
-                proof.before.map((line, i) => (
-                  <code class={`editor__line ${i === 1 ? "is-flagged" : ""}`}>
-                    <span class="editor__ln">{proof.line + i}</span>
-                    {line}
-                  </code>
-                ))
-              }
-              <p class="editor__diag">
-                <span class="editor__sev">warning</span>
-                {proof.problem}
-              </p>
+      <article
+        class="tool-lead reveal"
+        aria-label="Analyser playground"
+        data-playground
+      >
+        {
+          proofs.length > 1 && (
+            <div class="pg-tabs" role="tablist" aria-label="Pick an analyser">
+              {proofs.map((e, i) => (
+                <button
+                  class="pg-tab"
+                  type="button"
+                  role="tab"
+                  id={`pg-tab-${i}`}
+                  aria-controls={`pg-panel-${i}`}
+                  aria-selected={i === 0 ? "true" : "false"}
+                  tabindex={i === 0 ? 0 : -1}
+                >
+                  <span class="pg-tab__code">{e.proof!.diagnostic}</span>
+                  <span class="pg-tab__name">{e.title}</span>
+                </button>
+              ))}
             </div>
-            <div class="editor__pane editor__pane--after">
-              <p class="editor__label">Quick fix · {proof.fix}</p>
-              {
-                proof.after.map((line, i) => (
-                  <code class={`editor__line ${i === 1 ? "is-fixed" : ""}`}>
-                    <span class="editor__ln">{proof.line + i}</span>
-                    {line}
-                  </code>
-                ))
-              }
-            </div>
-          </div>
-        </div>
+          )
+        }
 
-        <div class="tool-lead__foot">
-          {
-            lead.package && (
-              <span class="tool-lead__stat">
-                <strong>{formatCount(lead.package.totalDownloads)}</strong> downloads ·
-                v{lead.package.version}
-              </span>
-            )
-          }
-          {
-            lead.primary && (
-              <a class="btn btn--ghost" href={lead.primary.href} target="_blank" rel="noopener">
-                {lead.primary.label}
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
-            )
-          }
-        </div>
+        {
+          proofs.map((e, i) => {
+            const proof = e.proof!;
+            const flagged = 1;
+            return (
+              <div
+                class="pg-panel"
+                role={proofs.length > 1 ? "tabpanel" : undefined}
+                id={`pg-panel-${i}`}
+                aria-labelledby={proofs.length > 1 ? `pg-tab-${i}` : undefined}
+                hidden={i !== 0}
+              >
+                <div class="tool-lead__top">
+                  <p class="tool-lead__kicker">{e.kicker}</p>
+                  <h3 class="tool-lead__title">{e.title}</h3>
+                  <p class="tool-lead__blurb">{e.blurb}</p>
+                </div>
+
+                <div class="editor" data-state="fixed">
+                  <div class="editor__bar">
+                    <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="editor__file">{proof.file}</span>
+                    <span class="editor__badge">
+                      <span class="editor__badge-warn">{proof.diagnostic}</span>
+                      <span class="editor__badge-ok" aria-hidden="true">✓ 0 warnings</span>
+                    </span>
+                  </div>
+                  <div class="editor__body">
+                    <div class="editor__pane editor__pane--before">
+                      <p class="editor__label">Before</p>
+                      {proof.before.map((line, n) => (
+                        <code class={`editor__line ${n === flagged ? "is-flagged" : ""}`}>
+                          <span class="editor__ln" aria-hidden="true">{proof.line + n}</span>
+                          <span class="editor__src">{line}</span>
+                        </code>
+                      ))}
+                      <p class="editor__diag">
+                        <span class="editor__sev">warning {proof.diagnostic}</span>
+                        {proof.problem}
+                      </p>
+                    </div>
+                    <div class="editor__pane editor__pane--after">
+                      <p class="editor__label">Quick fix · {proof.fix}</p>
+                      {proof.after.map((line, n) => (
+                        <code
+                          class={`editor__line ${n === flagged ? "is-fixed" : ""}`}
+                          style={`--i: ${n}`}
+                        >
+                          <span class="editor__ln" aria-hidden="true">{proof.line + n}</span>
+                          <span class="editor__src" data-text={line}>{line}</span>
+                        </code>
+                      ))}
+                      <p class="editor__result">{proof.result}</p>
+                      <button class="editor__apply" type="button" hidden>
+                        <span class="editor__bulb" aria-hidden="true">💡</span>
+                        <span>Apply quick fix</span>
+                        <kbd class="editor__kbd" aria-hidden="true">Ctrl .</kbd>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tool-lead__foot">
+                  {e.package && (
+                    <span class="tool-lead__stat">
+                      <strong>{formatCount(e.package.totalDownloads)}</strong> downloads ·
+                      v{e.package.version}
+                    </span>
+                  )}
+                  <span class="tool-lead__actions">
+                    <button class="btn btn--ghost editor__replay" type="button" hidden>
+                      Replay <span class="arrow" aria-hidden="true">↺</span>
+                    </button>
+                    {e.primary && (
+                      <a class="btn btn--ghost" href={e.primary.href} target="_blank" rel="noopener">
+                        {e.primary.label}
+                        <span class="arrow" aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </span>
+                </div>
+              </div>
+            );
+          })
+        }
       </article>
 
       <div class="tool-board reveal" style="--reveal-delay: 120ms">
@@ -140,6 +190,143 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
     </div>
   </div>
 </section>
+
+
+<script>
+  // Analyser playground: tabs between analysers, and a "quick fix" that
+  // replays the code fix like the IDE does. Without JS every panel's fix is
+  // already shown, so nothing here is required to read the section.
+  const root = document.querySelector<HTMLElement>("[data-playground]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".pg-tab")];
+    const panels = [...root.querySelectorAll<HTMLElement>(".pg-panel")];
+    let active = 0;
+    let typing = 0;
+    let seen = false;
+    let autoTimer = 0;
+
+    const editorOf = (i: number) => panels[i].querySelector<HTMLElement>(".editor")!;
+
+    const setPending = (i: number) => {
+      const ed = editorOf(i);
+      ed.dataset.state = "pending";
+      panels[i].querySelector<HTMLButtonElement>(".editor__apply")!.hidden = false;
+      panels[i].querySelector<HTMLButtonElement>(".editor__replay")!.hidden = true;
+    };
+
+    const typeLine = (el: HTMLElement) => {
+      const text = el.dataset.text ?? "";
+      const run = ++typing;
+      if (reduce) {
+        el.textContent = text;
+        return;
+      }
+      el.textContent = "";
+      el.classList.add("is-typing");
+      let n = 0;
+      const step = () => {
+        if (run !== typing) return;
+        n += 1;
+        el.textContent = text.slice(0, n);
+        if (n < text.length) window.setTimeout(step, 22);
+        else window.setTimeout(() => el.classList.remove("is-typing"), 500);
+      };
+      window.setTimeout(step, 260);
+    };
+
+    const applyFix = (i: number) => {
+      const ed = editorOf(i);
+      if (ed.dataset.state === "fixed") return;
+      window.clearTimeout(autoTimer);
+      ed.dataset.state = "fixed";
+      const fixed = ed.querySelector<HTMLElement>(".is-fixed .editor__src");
+      if (fixed) typeLine(fixed);
+      panels[i].querySelector<HTMLButtonElement>(".editor__replay")!.hidden = false;
+      const apply = panels[i].querySelector<HTMLButtonElement>(".editor__apply")!;
+      if (document.activeElement === apply) {
+        panels[i].querySelector<HTMLButtonElement>(".editor__replay")!.focus();
+      }
+      window.setTimeout(() => (apply.hidden = true), 260);
+    };
+
+    const queueAuto = (i: number, delay: number) => {
+      window.clearTimeout(autoTimer);
+      if (reduce) return;
+      autoTimer = window.setTimeout(() => applyFix(i), delay);
+    };
+
+    const select = (i: number, focus = false) => {
+      if (i === active && !focus) return;
+      tabs.forEach((t, n) => {
+        const on = n === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, n) => (p.hidden = n !== i));
+      active = i;
+      if (focus) tabs[i]?.focus();
+      setPending(i);
+      queueAuto(i, 900);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i));
+      tab.addEventListener("keydown", (e) => {
+        const last = tabs.length - 1;
+        const to =
+          e.key === "ArrowRight" ? (i === last ? 0 : i + 1)
+          : e.key === "ArrowLeft" ? (i === 0 ? last : i - 1)
+          : e.key === "Home" ? 0
+          : e.key === "End" ? last
+          : -1;
+        if (to < 0) return;
+        e.preventDefault();
+        select(to, true);
+      });
+    });
+
+    panels.forEach((panel, i) => {
+      panel
+        .querySelector(".editor__apply")!
+        .addEventListener("click", () => applyFix(i));
+      panel.querySelector(".editor__replay")!.addEventListener("click", () => {
+        setPending(i);
+        panel.querySelector<HTMLButtonElement>(".editor__apply")!.focus();
+        queueAuto(i, 700);
+      });
+    });
+
+    // Start every panel in the "warning" state, then play the fix the first
+    // time the playground scrolls into view.
+    panels.forEach((_, i) => setPending(i));
+    let onScreen = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen && !seen) {
+            seen = true;
+            queueAuto(active, 1400);
+          }
+        },
+        { threshold: 0.45 },
+      ).observe(root);
+    }
+
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+      root.querySelectorAll(".editor__kbd").forEach((k) => (k.textContent = "⌘ ."));
+    }
+
+    // Ctrl+. / Cmd+. applies the fix, same as the IDE shortcut.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "." || !(e.ctrlKey || e.metaKey) || !onScreen) return;
+      e.preventDefault();
+      applyFix(active);
+    });
+  }
+</script>
 
 <style>
   .tools {
@@ -239,10 +426,11 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
 
   .editor__body {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .editor__pane {
+    min-width: 0;
     padding: 1rem 0 1.1rem;
   }
 
@@ -303,6 +491,266 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
   .editor__sev {
     color: #ff7a5c;
     margin-right: 0.4em;
+  }
+
+
+  /* ----- Playground: tabs, quick-fix states ----- */
+  .pg-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    flex: 1;
+  }
+
+  .editor__apply[hidden],
+  .editor__replay[hidden],
+  .pg-panel[hidden] {
+    display: none;
+  }
+
+  .pg-tabs {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--paper-sunk);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pg-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-tab {
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  .pg-tab__code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+  }
+
+  .pg-tab:hover {
+    color: var(--ink);
+  }
+
+  .pg-tab[aria-selected="true"] {
+    background: var(--paper-raised);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--rule-strong),
+      0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .pg-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .editor__badge {
+    position: relative;
+    transition:
+      border-color 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+
+  .editor__badge-ok {
+    display: none;
+  }
+
+  .editor[data-state="fixed"] .editor__badge {
+    border-color: rgba(124, 200, 255, 0.5);
+    color: #7cc8ff;
+  }
+
+  .editor[data-state="fixed"] .editor__badge-warn {
+    display: none;
+  }
+
+  .editor[data-state="fixed"] .editor__badge-ok {
+    display: inline;
+  }
+
+  .editor__pane--after {
+    position: relative;
+  }
+
+  .editor__result {
+    margin: 0.9rem 1rem 0;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(124, 200, 255, 0.08);
+    color: #d9d4c9;
+    line-height: 1.45;
+    font-size: 0.92em;
+    transition:
+      opacity 0.5s var(--ease) 0.55s,
+      transform 0.5s var(--ease) 0.55s;
+  }
+
+  .editor__result::before {
+    content: "✓ ";
+    color: #7cc8ff;
+  }
+
+  .editor__pane--after .editor__line {
+    transition:
+      opacity 0.45s var(--ease) calc(var(--i, 0) * 90ms),
+      transform 0.45s var(--ease) calc(var(--i, 0) * 90ms),
+      background 0.6s var(--ease) 0.5s;
+  }
+
+  .editor__pane--before .editor__line.is-flagged {
+    transition:
+      opacity 0.5s var(--ease),
+      text-decoration-color 0.5s var(--ease);
+  }
+
+  .editor[data-state="pending"] .editor__pane--after .editor__line,
+  .editor[data-state="pending"] .editor__result {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: none;
+  }
+
+  .editor[data-state="pending"] .editor__line.is-flagged {
+    animation: pg-pulse 1.8s ease-in-out infinite;
+  }
+
+  .editor[data-state="fixed"] .editor__pane--before .editor__line.is-flagged {
+    opacity: 0.55;
+    text-decoration-color: rgba(255, 91, 55, 0.35);
+  }
+
+  .editor[data-state="fixed"] .editor__diag {
+    opacity: 0.55;
+  }
+
+  .editor__diag {
+    transition: opacity 0.5s var(--ease);
+  }
+
+  .editor__src.is-typing::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.2em;
+    background: #7cc8ff;
+    animation: pg-caret 0.7s steps(1) infinite;
+  }
+
+  .editor__apply {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 0.95rem 0.7rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid rgba(124, 200, 255, 0.45);
+    background: rgba(16, 22, 32, 0.92);
+    color: #e6e3db;
+    font: inherit;
+    font-size: 0.95em;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 6px rgba(124, 200, 255, 0.06),
+      0 18px 40px -16px rgba(0, 0, 0, 0.8);
+    transition:
+      transform 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      opacity 0.25s var(--ease);
+  }
+
+  .editor__apply:hover {
+    border-color: #7cc8ff;
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+
+  .editor__apply:focus-visible {
+    outline: 2px solid #7cc8ff;
+    outline-offset: 3px;
+  }
+
+  .editor[data-state="fixed"] .editor__apply {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .editor__kbd {
+    padding: 0.1em 0.45em;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #8a8f99;
+    font-family: inherit;
+    font-size: 0.82em;
+  }
+
+  .tool-lead__actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  @media (pointer: coarse) {
+    .editor__kbd {
+      display: none;
+    }
+  }
+
+  @keyframes pg-pulse {
+    50% {
+      background: rgba(255, 91, 55, 0.2);
+    }
+  }
+
+  @keyframes pg-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editor[data-state="pending"] .editor__line.is-flagged {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .pg-tab__name {
+      display: none;
+    }
+
+    .pg-tab__code {
+      font-size: 0.74rem;
+    }
   }
 
   .tool-lead__foot {

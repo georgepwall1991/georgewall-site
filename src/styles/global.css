@@ -551,3 +551,43 @@ a {
   background: var(--dot, var(--ink-faint));
   flex: none;
 }
+
+/* ----- Page transitions -----
+   Cross-document view transitions: same-origin navigations cross-fade with a
+   slight lift, and the masthead stays put. Browsers without support just
+   navigate normally. */
+@view-transition {
+  navigation: auto;
+}
+
+.masthead {
+  view-transition-name: masthead;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.22s var(--ease) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.42s var(--ease) both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

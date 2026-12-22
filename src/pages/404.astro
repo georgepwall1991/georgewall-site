@@ -1,0 +1,186 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Colophon from "../components/Colophon.astro";
+---
+
+<Base
+  title="Page not found | George Wall"
+  description="This page doesn't exist. Search the site or head back to the homepage."
+>
+  <meta name="robots" content="noindex" slot="head" />
+  <SiteHeader />
+  <main id="main-content" class="nf wrap">
+    <p class="kicker intro" style="--intro-delay: 80ms">Build failed · 1 error</p>
+    <h1 class="display nf__title">
+      <span class="intro-mask"><span class="intro-line" style="--intro-delay: 140ms">This page</span></span>
+      <span class="intro-mask"
+        ><span class="intro-line" style="--intro-delay: 220ms">didn't <em>compile</em>.</span></span
+      >
+    </h1>
+
+    <div class="nf__editor intro" style="--intro-delay: 380ms">
+      <div class="nf__bar" aria-hidden="true">
+        <span class="nf__dots"><i></i><i></i><i></i></span>
+        <span>Router.cs</span>
+        <span class="nf__badge">GW404</span>
+      </div>
+      <pre class="nf__code"><code><span class="nf__ln">12</span>var page = site.Resolve(<span class="nf__path" data-path>"/missing"</span>);
+<span class="nf__ln">13</span>return page.Render();</code></pre>
+      <p class="nf__diag">
+        <span class="nf__sev">error GW404</span>
+        Nothing lives at this address. It may have moved, or the link had a typo.
+      </p>
+      <p class="nf__fix">
+        <span class="nf__fix-k">Quick fixes</span>
+      </p>
+      <div class="nf__actions">
+        <a class="btn" href="/">Go to the homepage <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="btn btn--ghost" type="button" data-cmdk-open>
+          Search the site <kbd class="nf__kbd" data-cmdk-key>⌘K</kbd>
+        </button>
+        <a class="btn btn--ghost" href="/work">Browse every project</a>
+      </div>
+    </div>
+  </main>
+  <Colophon />
+</Base>
+
+<script>
+  const path = document.querySelector<HTMLElement>("[data-path]");
+  if (path) path.textContent = JSON.stringify(window.location.pathname);
+</script>
+
+<style>
+  .nf {
+    padding-top: clamp(4rem, 10vw, 8rem);
+    padding-bottom: clamp(4rem, 10vw, 8rem);
+  }
+
+  .nf__title {
+    margin-top: 1.4rem;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+  }
+
+  .nf__title em {
+    color: var(--accent);
+  }
+
+  .nf__editor {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    max-width: 760px;
+    border-radius: 18px;
+    border: 1px solid var(--rule);
+    background: #0b0d12;
+    color: #e6e3db;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: clamp(0.78rem, 0.72rem + 0.25vw, 0.92rem);
+  }
+
+  .nf__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: #10131a;
+    color: #8a8f99;
+  }
+
+  .nf__bar > span:nth-child(2) {
+    flex: 1;
+  }
+
+  .nf__dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nf__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2a2e37;
+  }
+
+  .nf__badge {
+    padding: 0.15em 0.6em;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 91, 55, 0.5);
+    color: #ff7a5c;
+    font-size: 0.85em;
+  }
+
+  .nf__code {
+    margin: 0;
+    padding: 1.1rem 1rem 0.6rem;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+
+  .nf__ln {
+    display: inline-block;
+    width: 2.4em;
+    color: #4d525c;
+  }
+
+  .nf__path {
+    color: #ffb36b;
+    text-decoration: underline wavy #ff5b37;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .nf__diag {
+    margin: 0.4rem 1rem 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    background: rgba(255, 91, 55, 0.08);
+    color: #d9d4c9;
+    line-height: 1.5;
+  }
+
+  .nf__sev {
+    color: #ff7a5c;
+    margin-right: 0.4em;
+  }
+
+  .nf__fix {
+    margin: 1.3rem 1rem 0;
+    color: #7cc8ff;
+    font-size: 0.82em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 1.3rem;
+    font-family: var(--font-sans);
+  }
+
+  /* The editor is always dark, so the ghost buttons need light ink here. */
+  .nf__actions .btn--ghost {
+    color: #e6e3db;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .nf__kbd {
+    margin-left: 0.4rem;
+    padding: 0.05em 0.4em;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #8a8f99;
+  }
+
+  @media (pointer: coarse) {
+    .nf__kbd {
+      display: none;
+    }
+  }
+</style>
