@@ -159,10 +159,13 @@ const items: Item[] = [
     const heads = [...list.querySelectorAll<HTMLLIElement>(".cmdk__group")];
     const original = [...list.children] as HTMLLIElement[];
 
+    const EXACT = 1000;
+
     /** Subsequence match with a bonus for word starts and contiguous runs. */
     const score = (hay: string, q: string): number => {
       if (!q) return 1;
-      if (hay.includes(q)) return 100 - hay.indexOf(q) * 0.1;
+      // Substring hits score above any fuzzy match, earlier hits first.
+      if (hay.includes(q)) return EXACT + 100 - hay.indexOf(q) * 0.1;
       let s = 0;
       let at = -1;
       let run = 0;
@@ -194,7 +197,7 @@ const items: Item[] = [
         .map((el, order) => ({ el, order, s: score(el.dataset.search!, q) }))
         .filter((r) => r.s > 0);
       // Exact substring hits win outright; fuzzy matches only fill an empty list.
-      const exact = ranked.filter((r) => r.s >= 50);
+      const exact = ranked.filter((r) => r.s >= EXACT);
       if (exact.length) ranked = exact;
       else ranked = ranked.filter((r) => r.s >= q.length * 2.5);
       if (q) ranked.sort((a, b) => b.s - a.s || a.order - b.order);
@@ -242,6 +245,8 @@ const items: Item[] = [
 
     const open = () => {
       if (dialog.open) return;
+      // Close the mobile menu first, or it would cover the destination.
+      document.querySelector<HTMLButtonElement>('.masthead__burger[aria-expanded="true"]')?.click();
       input.value = "";
       filter();
       dialog.showModal();

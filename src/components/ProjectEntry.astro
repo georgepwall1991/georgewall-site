@@ -183,7 +183,7 @@ const now = new Date();
         <div class="entry__meta">
           {nuget && (
             <span class="entry__metaitem entry__downloads">
-              <strong>{formatCount(nuget.totalDownloads)}</strong> NuGet
+              <strong data-nuget={nuget.id}>{formatCount(nuget.totalDownloads)}</strong> NuGet
               downloads
             </span>
           )}
