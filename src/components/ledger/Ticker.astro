@@ -120,8 +120,9 @@ const apps = PRIVATE_APPS.filter((a) => a.status === LIVE_STATUS);
     }
   }
 
-  .tape:hover .tape__track,
-  .tape:focus-within .tape__track {
+  /* Scoped to the track, so hovering or focusing the pause button doesn't
+     hold the ticker still after Play. */
+  .tape__track:hover {
     animation-play-state: paused;
   }
 
