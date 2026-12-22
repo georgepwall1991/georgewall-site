@@ -749,6 +749,15 @@ const max = ranked[0]?.package?.totalDownloads ?? 1;
   }
 
   @container (max-width: 620px) {
+    .pg-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+
+    .pg-tab {
+      padding-inline: 0.4rem;
+    }
+
     .pg-tab__name {
       display: none;
     }
