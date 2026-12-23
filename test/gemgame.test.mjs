@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { GEMGAME_OG, HOMES, SHOTS, homeAlternates, homePath } from '../src/data/gemgame.ts';
+import { CLIPS, GEMGAME_OG, HOMES, SHOTS, homeAlternates, homePath } from '../src/data/gemgame.ts';
 
 const onDisk = (src) => path.join(process.cwd(), 'public', src);
 
@@ -45,6 +45,11 @@ test('GemGame artwork exists at the size the pages declare', async () => {
   for (const s of Object.values(SHOTS)) {
     const { width, height } = await sharp(onDisk(s.src)).metadata();
     assert.deepEqual([width, height], [s.width, s.height], s.src);
+  }
+  for (const c of Object.values(CLIPS)) {
+    const { width, height } = await sharp(onDisk(c.poster)).metadata();
+    assert.deepEqual([width, height], [c.width, c.height], c.poster);
+    assert.ok(existsSync(onDisk(c.src)), c.src);
   }
   const og = await sharp(onDisk(GEMGAME_OG)).metadata();
   assert.deepEqual([og.width, og.height], [1200, 630]);

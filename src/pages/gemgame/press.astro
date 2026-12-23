@@ -1,6 +1,6 @@
 ---
 import Guide from "../../components/gemgame/Guide.astro";
-import { GEMGAME_EMAIL, GEMGAME_NAME, GEMGAME_STORE, SHOTS } from "../../data/gemgame";
+import { CLIPS, GEMGAME_EMAIL, GEMGAME_NAME, GEMGAME_STORE, SHOTS } from "../../data/gemgame";
 
 const files: [string, string][] = [
   [SHOTS.cascade.src, "Jewel board during a cascade"],
@@ -11,6 +11,9 @@ const files: [string, string][] = [
   [SHOTS.gardenAfter.src, "Garden after restoration"],
   [SHOTS.dailyStar.src, "Daily Star result"],
   [SHOTS.relicRun.src, "Relic Run draft"],
+  [SHOTS.lightlines.src, "Lightlines puzzle"],
+  [SHOTS.eclipse.src, "Eclipse puzzle, solved"],
+  [SHOTS.stainedGlass.src, "Stained-glass picture, half restored"],
 ];
 ---
 
@@ -41,7 +44,8 @@ const files: [string, string][] = [
   <h2>In a paragraph</h2>
   <p>
     GemGame is a match 3 puzzle for iPhone made by one developer in London. Players swap jewels, combine special gems and
-    beat a guardian at the end of each of five worlds, then spend their stars restoring a garden. There are no ads and no
+    beat a guardian at the end of each of five worlds, then spend their stars restoring a garden. Another 85 logic puzzles
+    open after level 8. There are no ads and no
     countdown clocks, and the core puzzles play offline. It also plays with VoiceOver: gems, obstacles, hints and move
     results are spoken, and blind players’ reports have shaped how.
   </p>
@@ -51,6 +55,12 @@ const files: [string, string][] = [
   <ul>
     {files.map(([src, label]) => <li><a href={src}>{label}</a></li>)}
     <li><a href="/apps/gemgame/icon-1024.png">App icon, 1024 pixels</a></li>
+  </ul>
+
+  <h2>Video</h2>
+  <p>Silent clips from version 2.7.1, 7 to 9 seconds each.</p>
+  <ul>
+    {Object.values(CLIPS).map((c) => <li><a href={c.src}>{c.name}</a></li>)}
   </ul>
 
   <h2>Contact</h2>

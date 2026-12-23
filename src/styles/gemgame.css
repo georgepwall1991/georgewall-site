@@ -65,7 +65,7 @@ a:hover { color: var(--ink); }
 .hero__copy { display: grid; gap: 1.75rem; }
 
 .shot { width: 100%; max-width: 19rem; justify-self: center; }
-.shot img { width: 100%; border: 1px solid var(--line); border-radius: 1.75rem; }
+.shot :is(img, video) { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.75rem; }
 .shot figcaption { padding-top: 0.75rem; font-size: 0.95rem; color: var(--soft); }
 
 .band { padding-block: clamp(2.5rem, 6vw, 5rem); }
@@ -96,7 +96,7 @@ a:hover { color: var(--ink); }
 .guide > :is(p, ul, ol) { margin-top: 1rem; color: var(--soft); }
 .guide li + li { margin-top: 0.5rem; }
 .guide strong { color: var(--ink); font-weight: 620; }
-.guide > .shot { max-width: 19rem; margin-top: 2rem; }
+.guide > .shot { justify-self: start; max-width: 19rem; margin-top: 2rem; }
 .table { margin-top: 1.25rem; overflow-x: auto; }
 .table table { width: 100%; border-collapse: collapse; text-align: left; }
 .table caption { padding-bottom: 0.75rem; text-align: left; font-size: 0.95rem; color: var(--soft); }

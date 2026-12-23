@@ -1,0 +1,24 @@
+---
+/** A short silent gameplay clip. It never autoplays, and loads nothing but its poster until asked. */
+import type { Clip } from "../../data/gemgame";
+interface Props {
+  clip: Clip;
+  label: string;
+  caption?: string;
+}
+const { clip, label, caption } = Astro.props;
+---
+
+<figure class="shot">
+  <video
+    src={clip.src}
+    poster={clip.poster}
+    width={clip.width}
+    height={clip.height}
+    aria-label={label}
+    controls
+    muted
+    playsinline
+    preload="none"></video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

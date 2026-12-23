@@ -37,11 +37,41 @@ export const SHOTS = {
   worlds: shot("worlds"),
   dailyStar: shot("daily-star"),
   relicRun: shot("relic-run", 1651),
+  lightlines: shot("lightlines"),
+  eclipse: shot("eclipse"),
+  stainedGlass: shot("stained-glass"),
+} as const;
+
+export interface Clip extends Shot {
+  poster: string;
+  seconds: number;
+  /** Search listing for the video. */
+  name: string;
+  description: string;
+}
+
+const clip = (file: string, height: number, seconds: number, name: string, description: string): Clip => ({
+  src: `/apps/gemgame/v271/clips/${file}.mp4`,
+  poster: `/apps/gemgame/v271/clips/${file}.webp`,
+  width: 720,
+  height,
+  seconds,
+  name,
+  description,
+});
+
+/** Silent gameplay from 2.7.1. The files are cached for good, so a new cut needs a new name. */
+export const CLIPS = {
+  jewels: clip("jewels", 794, 9, "GemGame match 3 gameplay", "Special jewels clear a match 3 board on iPhone, then a guardian level begins."),
+  lightlines: clip("lightlines", 934, 7, "Lightlines puzzle in GemGame", "Linking five pairs of jewels until every tile on the board is lit."),
+  eclipse: clip("eclipse", 934, 9, "Eclipse puzzle in GemGame", "Tilting two boards in opposite directions until both clear on the same swipe."),
+  stainedGlass: clip("stained-glass", 1000, 7, "Stained glass puzzle in GemGame", "Swapping loose panes until a stained-glass picture is whole."),
 } as const;
 
 export const GUIDES = [
   { path: "/gemgame/how-to-play", label: "How to play" },
   { path: "/gemgame/match-3-tips", label: "Match 3 tips" },
+  { path: "/gemgame/puzzles", label: "Logic puzzles" },
   { path: "/gemgame/no-ads", label: "No ads" },
   { path: "/gemgame/match-3-without-ads", label: "Games without ads" },
   { path: "/gemgame/no-time-limit", label: "No time limit" },
@@ -65,7 +95,7 @@ export interface HomeCopy {
   lead: string;
   cta: string;
   terms: string;
-  match: { h: string; p: string[]; alt: string };
+  match: { h: string; p: string[]; alt: string; clip: string };
   garden: { h: string; p: string[]; before: string; after: string; altBefore: string; altAfter: string };
   worlds: { h: string; p: string[]; altWorlds: string; altGuardian: string };
   modes: { h: string; items: [string, string][] };
@@ -102,6 +132,7 @@ export const HOMES: HomeCopy[] = [
         "Then swap two of those into each other. Each level gives you a set number of moves and no countdown clock, so you can take as long as you like to find the big one.",
       ],
       alt: "GemGame board in the middle of a cascade, with a 3.5 times multiplier above rows of cut jewels",
+      clip: "Jewel gameplay, no sound. A striped and a wrapped jewel clear the board together, then a boss level.",
     },
     garden: {
       h: "Your stars rebuild a garden",
@@ -128,6 +159,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Draft a power, then climb five boards with it."],
         ["Weekend Gauntlet", "A sudden-death ladder, open Friday to Sunday."],
         ["Jewel Lab", "Practice special jewels with unlimited retries."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 puzzles about linking, tilting and light. They open after level 8 and cost no lives."],
+        ["Stained glass", "Swap panes to restore 15 pictures, then hang one on your Home screen in the game."],
       ],
     },
     free: {
@@ -178,6 +211,7 @@ export const HOMES: HomeCopy[] = [
         "Después, junta dos de esas gemas especiales. Cada nivel tiene un número de movimientos y ninguna cuenta atrás, así que puedes pensar todo lo que quieras.",
       ],
       alt: "Tablero de GemGame en plena cascada, con un multiplicador de 3,5 sobre filas de gemas talladas",
+      clip: "Vídeo del juego, sin sonido. Una gema rayada y una envuelta limpian juntas el tablero; después, un nivel de jefe.",
     },
     garden: {
       h: "Tus estrellas reconstruyen un jardín",
@@ -200,6 +234,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Elige un poder y supera cinco tableros con él."],
         ["Weekend Gauntlet", "Un desafío a muerte súbita, de viernes a domingo."],
         ["Jewel Lab", "Practica con gemas especiales y reintentos ilimitados."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 puzles de unir parejas, inclinar el tablero y guiar la luz. Se abren tras el nivel 8 y no gastan vidas."],
+        ["Stained glass", "Intercambia los cristales para restaurar 15 vidrieras y cuelga una en la pantalla de inicio del juego."],
       ],
     },
     free: {
@@ -249,6 +285,7 @@ export const HOMES: HomeCopy[] = [
         "Depois, junte duas dessas joias especiais. Cada fase tem um número de movimentos e nenhuma contagem regressiva, então dá para pensar com calma.",
       ],
       alt: "Tabuleiro do GemGame no meio de uma cascata, com multiplicador de 3,5 acima das joias",
+      clip: "Vídeo do jogo, sem som. Uma joia listrada e uma embrulhada limpam o tabuleiro juntas; depois, uma fase de chefe.",
     },
     garden: {
       h: "Suas estrelas reconstroem um jardim",
@@ -271,6 +308,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Escolha um poder e encare cinco tabuleiros com ele."],
         ["Weekend Gauntlet", "Um desafio de morte súbita, de sexta a domingo."],
         ["Jewel Lab", "Treine com joias especiais e tentativas ilimitadas."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 quebra-cabeças de ligar pares, inclinar o tabuleiro e guiar a luz. Abrem depois da fase 8 e não gastam vidas."],
+        ["Stained glass", "Troque os vidros de lugar para restaurar 15 vitrais e pendure um na tela inicial do jogo."],
       ],
     },
     free: {
@@ -320,6 +359,7 @@ export const HOMES: HomeCopy[] = [
         "Ensuite, échangez deux de ces joyaux spéciaux entre eux. Chaque niveau se joue en un nombre de coups limité, sans compte à rebours : prenez le temps de réfléchir.",
       ],
       alt: "Plateau de GemGame en pleine cascade, avec un multiplicateur de 3,5 au-dessus des joyaux",
+      clip: "Vidéo du jeu, sans son. Un joyau rayé et un joyau emballé vident le plateau ensemble, puis un niveau de boss.",
     },
     garden: {
       h: "Vos étoiles reconstruisent un jardin",
@@ -342,6 +382,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Choisissez un pouvoir et gravissez cinq plateaux avec lui."],
         ["Weekend Gauntlet", "Une échelle à élimination directe, du vendredi au dimanche."],
         ["Jewel Lab", "Entraînez-vous avec les joyaux spéciaux, sans limite d’essais."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 puzzles où l’on relie des paires, incline le plateau et guide la lumière. Ils s’ouvrent après le niveau 8, sans dépenser de vie."],
+        ["Stained glass", "Échangez les morceaux de verre pour restaurer 15 vitraux, puis accrochez-en un à l’accueil du jeu."],
       ],
     },
     free: {
@@ -391,6 +433,7 @@ export const HOMES: HomeCopy[] = [
         "Danach tauschst du zwei dieser Spezialjuwelen miteinander. Jedes Level hat eine feste Zahl an Zügen und keinen Countdown. Du kannst also in Ruhe überlegen.",
       ],
       alt: "GemGame-Spielfeld mitten in einer Kaskade, mit 3,5-fachem Multiplikator über den Juwelen",
+      clip: "Spielvideo ohne Ton. Ein gestreiftes und ein umhülltes Juwel räumen zusammen das Feld, danach ein Bosslevel.",
     },
     garden: {
       h: "Deine Sterne bauen einen Garten auf",
@@ -413,6 +456,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Wähle eine Kraft und nimm sie mit durch fünf Spielfelder."],
         ["Weekend Gauntlet", "Eine Leiter mit K.-o.-Regel, offen von Freitag bis Sonntag."],
         ["Jewel Lab", "Übe mit Spezialjuwelen, so oft du willst."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 Rätsel, in denen du Paare verbindest, das Feld kippst und Licht lenkst. Ab Level 8 und ohne Lebensverlust."],
+        ["Stained glass", "Tausche Scheiben, bis 15 Glasbilder wieder ganz sind, und häng eines auf den Startbildschirm im Spiel."],
       ],
     },
     free: {
@@ -462,6 +507,7 @@ export const HOMES: HomeCopy[] = [
         "Poi scambia tra loro due di queste gemme speciali. Ogni livello ha un numero di mosse e nessun conto alla rovescia, quindi puoi pensarci con calma.",
       ],
       alt: "Il tabellone di GemGame durante una cascata, con un moltiplicatore di 3,5 sopra le gemme",
+      clip: "Video del gioco, senza audio. Una gemma striata e una avvolta liberano insieme il tabellone, poi un livello con boss.",
     },
     garden: {
       h: "Le tue stelle ricostruiscono un giardino",
@@ -484,6 +530,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Scegli un potere e affronta cinque tabelloni."],
         ["Weekend Gauntlet", "Una scalata a eliminazione, dal venerdì alla domenica."],
         ["Jewel Lab", "Fai pratica con le gemme speciali, con tentativi illimitati."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 rompicapi in cui unisci coppie, inclini il tabellone e guidi la luce. Si aprono dopo il livello 8 e non consumano vite."],
+        ["Stained glass", "Scambia i vetri per restaurare 15 vetrate, poi appendine una nella schermata iniziale del gioco."],
       ],
     },
     free: {
@@ -533,6 +581,7 @@ export const HOMES: HomeCopy[] = [
         "Wissel daarna twee van die speciale juwelen met elkaar. Elk level heeft een vast aantal zetten en geen aftelklok, dus je kunt rustig nadenken.",
       ],
       alt: "Het speelbord van GemGame tijdens een kettingreactie, met een vermenigvuldiger van 3,5 boven de juwelen",
+      clip: "Speelvideo zonder geluid. Een gestreept en een ingepakt juweel maken samen het bord leeg, daarna een eindbaaslevel.",
     },
     garden: {
       h: "Je sterren bouwen een tuin op",
@@ -555,6 +604,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Kies een kracht en neem hem mee over vijf borden."],
         ["Weekend Gauntlet", "Eén fout en je ligt eruit. Open van vrijdag tot en met zondag."],
         ["Jewel Lab", "Oefen met speciale juwelen, zo vaak je wilt."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 puzzels waarin je paren verbindt, het bord kantelt en licht stuurt. Ze openen na level 8 en kosten geen levens."],
+        ["Stained glass", "Wissel ruitjes om en herstel 15 glas-in-loodramen. Hang er daarna een op het beginscherm van het spel."],
       ],
     },
     free: {
@@ -604,6 +655,7 @@ export const HOMES: HomeCopy[] = [
         "Potem zamień ze sobą dwa takie klejnoty specjalne. Każdy poziom ma określoną liczbę ruchów i żadnego odliczania, więc możesz spokojnie pomyśleć.",
       ],
       alt: "Plansza GemGame w trakcie kaskady, z mnożnikiem 3,5 nad klejnotami",
+      clip: "Nagranie z gry, bez dźwięku. Klejnot w paski i klejnot owinięty razem czyszczą planszę, potem poziom z bossem.",
     },
     garden: {
       h: "Twoje gwiazdki odbudowują ogród",
@@ -626,6 +678,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "Wybierz moc i przejdź z nią pięć plansz."],
         ["Weekend Gauntlet", "Drabinka do pierwszej porażki, od piątku do niedzieli."],
         ["Jewel Lab", "Ćwicz z klejnotami specjalnymi bez limitu prób."],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "85 łamigłówek: łączysz pary, przechylasz planszę i kierujesz światłem. Otwierają się po poziomie 8 i nie zabierają żyć."],
+        ["Stained glass", "Zamieniaj szybki miejscami, odnów 15 witraży i powieś jeden na ekranie głównym gry."],
       ],
     },
     free: {
@@ -675,6 +729,7 @@ export const HOMES: HomeCopy[] = [
         "できた特別な宝石どうしを入れ替えると、さらに大きく消えます。各レベルは手数制で、カウントダウンはありません。じっくり考えて大丈夫です。",
       ],
       alt: "連鎖中のGemGameの盤面。宝石の上に3.5倍の表示が出ている",
+      clip: "ゲーム映像（音声なし）。2つの特別な宝石が盤面を一気に消し、続いてボスのレベルが映る",
     },
     garden: {
       h: "集めた星で庭を直す",
@@ -697,6 +752,8 @@ export const HOMES: HomeCopy[] = [
         ["Relic Run", "能力を1つ選び、5つの盤面に挑みます。"],
         ["Weekend Gauntlet", "金曜から日曜だけ開く、負けたら終わりの勝ち抜き戦。"],
         ["Jewel Lab", "特別な宝石を何度でも練習できます。"],
+        ["Lightlines, Eclipse, Orbit, Lanterns", "ペアをつなぐ、盤面を傾ける、光を導く。全85問で、レベル8クリア後に遊べます。ライフは減りません。"],
+        ["Stained glass", "ガラスを入れ替えて15枚のステンドグラスを修復。気に入った1枚をゲームのホーム画面に飾れます。"],
       ],
     },
     free: {

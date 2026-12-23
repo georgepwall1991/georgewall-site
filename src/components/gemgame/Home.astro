@@ -1,16 +1,17 @@
 ---
 /** The GemGame landing page, rendered once per language. */
 import GemGame from "../../layouts/GemGame.astro";
+import Clip from "./Clip.astro";
 import Shot from "./Shot.astro";
 import StoreLink from "./StoreLink.astro";
-import { GUIDES, SHOTS, homeAlternates, type HomeCopy } from "../../data/gemgame";
+import { CLIPS, GUIDES, SHOTS, homeAlternates, type HomeCopy } from "../../data/gemgame";
 interface Props {
   copy: HomeCopy;
 }
 const { copy: c } = Astro.props;
 ---
 
-<GemGame title={c.title} description={c.description} copy={c} alternates={homeAlternates()}>
+<GemGame title={c.title} description={c.description} copy={c} alternates={homeAlternates()} clips={[CLIPS.jewels]}>
   <section class="hero">
     <div class="hero__copy">
       <h1>{c.h1[0]} <em>{c.h1[1]}</em></h1>
@@ -20,11 +21,12 @@ const { copy: c } = Astro.props;
     <Shot shot={SHOTS.cascade} alt={c.match.alt} eager />
   </section>
 
-  <section class="band">
+  <section class="band split split--two split--flip">
     <div class="prose">
       <h2>{c.match.h}</h2>
       {c.match.p.map((p) => <p>{p}</p>)}
     </div>
+    <Clip clip={CLIPS.jewels} label={c.match.clip} />
   </section>
 
   <section class="band split split--two">
