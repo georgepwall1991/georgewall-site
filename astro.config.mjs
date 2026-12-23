@@ -12,7 +12,7 @@ const LAST_MODIFIED = new Map([
   ['https://www.georgewall.uk/writing/catching-broken-appsettings-before-deployment', '2026-07-22'],
 ]);
 /** Date the GemGame pages last changed. Bump it when their copy does. */
-const GEMGAME_LAST_MODIFIED = '2026-12-22';
+const GEMGAME_LAST_MODIFIED = '2026-12-23';
 
 // Static, frontend-only build. No SSR adapter, no server functions.
 // Deploys to Vercel as plain static files out of `dist/`.

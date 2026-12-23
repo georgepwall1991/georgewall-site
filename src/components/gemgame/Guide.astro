@@ -2,19 +2,21 @@
 /** Frame for an English GemGame guide: heading, body, then the download link. */
 import GemGame from "../../layouts/GemGame.astro";
 import StoreLink from "./StoreLink.astro";
-import { GUIDES } from "../../data/gemgame";
+import { GUIDES, type Clip } from "../../data/gemgame";
 interface Props {
   title: string;
   description: string;
   crumb: string;
   heading: string;
   lead: string;
+  /** Clips on the page, for its video search listing. */
+  clips?: Clip[];
 }
-const { title, description, crumb, heading, lead } = Astro.props;
+const { title, description, crumb, heading, lead, clips } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<GemGame title={title} description={description} crumb={crumb}>
+<GemGame title={title} description={description} crumb={crumb} clips={clips}>
   <article class="guide">
     <header>
       <p class="crumb"><a href="/gemgame">GemGame</a></p>

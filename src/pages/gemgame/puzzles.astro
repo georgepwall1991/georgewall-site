@@ -1,0 +1,85 @@
+---
+import Clip from "../../components/gemgame/Clip.astro";
+import Guide from "../../components/gemgame/Guide.astro";
+import { CLIPS } from "../../data/gemgame";
+---
+
+<Guide
+  title="85 Free Logic Puzzles for iPhone, With No Ads: GemGame"
+  description="GemGame has 85 free logic puzzles beside its match 3 levels: link pairs in Lightlines, tilt jewels in Orbit and Eclipse, and turn mirrors in Lanterns. No lives, no ads."
+  crumb="Puzzles"
+  heading="85 logic puzzles that aren’t match 3"
+  lead="Version 2.7.1 added four kinds of puzzle beside the match 3 campaign. They’re free, they don’t use lives, and there’s no clock."
+  clips={[CLIPS.lightlines, CLIPS.eclipse, CLIPS.stainedGlass]}
+>
+  <h2>Where to find them</h2>
+  <p>
+    Clear level 8 of the campaign, then open Activities from Home. Every puzzle in each set is open from the start, so
+    you can skip one that has you stuck.
+  </p>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Puzzle</th><th scope="col">How many</th><th scope="col">What you do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lightlines</th><td>25</td><td>Join matching pairs and fill the board</td></tr>
+        <tr><th scope="row">Eclipse</th><td>20</td><td>Tilt two boards in opposite directions</td></tr>
+        <tr><th scope="row">Orbit</th><td>25</td><td>Tilt one board to line up threes</td></tr>
+        <tr><th scope="row">Lanterns</th><td>15</td><td>Turn mirrors to light flowers</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Each one also has a daily puzzle. Undo, hints and resets cost nothing.</p>
+
+  <h2>Lightlines: link the pairs</h2>
+  <p>
+    Draw a line from each jewel to its match. Lines can’t cross, and every tile has to be lit before the puzzle counts
+    as solved. The boards grow from 4×4 to 6×6. If a pair looks easy to join, check that the short route doesn’t strand a
+    corner tile.
+  </p>
+  <Clip
+    clip={CLIPS.lightlines}
+    label="Lightlines gameplay, no sound. Five pairs of jewels are linked until all 36 tiles are lit."
+    caption="Evensong, puzzle 21 of 25. Silent, 7 seconds."
+  />
+
+  <h2>Orbit: tilt the tray</h2>
+  <p>
+    Swipe and every jewel slides that way until something stops it. Line up three of a kind to clear them. The stars on
+    the board never move, so use them as stoppers. Each board has a par, but going over it doesn’t lose you the puzzle.
+  </p>
+
+  <h2>Eclipse: two boards, one swipe</h2>
+  <p>
+    Eclipse is Orbit twice over. The sun board follows your swipe and the moon board goes the opposite way. Clearing both
+    wins. Clearing both on the same swipe earns an eclipse, which is a good deal harder.
+  </p>
+  <Clip
+    clip={CLIPS.eclipse}
+    label="Eclipse gameplay, no sound. Each swipe moves the jewels on two boards in opposite directions until both clear together."
+    caption="Total eclipse, the last of the 20. Silent, 9 seconds."
+  />
+
+  <h2>Lanterns: turn the light</h2>
+  <p>
+    A beam crosses the garden and mirrors turn it a quarter each time you tap them. Prisms split it both ways. You win
+    when every flower is lit at once, so work backward from the flower that’s hardest to reach.
+  </p>
+
+  <h2>Stained glass</h2>
+  <p>
+    Sky Atlas holds 15 stained-glass pictures, three for each world, and you unlock them by winning campaign levels.
+    Swap the loose panes until the picture is whole. Panes with a gold mark are already in place. You can hang a finished
+    one on your Home screen inside the game.
+  </p>
+  <Clip
+    clip={CLIPS.stainedGlass}
+    label="Stained glass gameplay, no sound. Loose panes are swapped until a picture of a conservatory is whole."
+    caption="Daybreak, restored in three swaps. Silent, 7 seconds."
+  />
+
+  <h2>Playing these with VoiceOver</h2>
+  <p>
+    The new puzzles have spoken labels, but I haven’t checked them all by ear on a real iPhone yet, so expect rough
+    edges. The <a href="/gemgame/voiceover">VoiceOver guide</a> covers the main game and how to tell me what’s wrong.
+  </p>
+</Guide>

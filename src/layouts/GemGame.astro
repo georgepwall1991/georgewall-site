@@ -16,6 +16,7 @@ import {
   HOMES,
   gameSchema,
   homePath,
+  type Clip,
   type HomeCopy,
 } from "../data/gemgame";
 
@@ -27,9 +28,10 @@ interface Props {
   alternates?: { lang: string; href: string }[];
   /** Breadcrumb name for a guide. Leave out on landing pages. */
   crumb?: string;
+  clips?: readonly Clip[];
 }
 
-const { title, description, copy = HOMES[0], alternates = [], crumb } = Astro.props;
+const { title, description, copy = HOMES[0], alternates = [], crumb, clips = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, ""), GEMGAME_SITE).href;
 const here = Astro.url.pathname.replace(/\/$/, "");
 const image = GEMGAME_SITE + GEMGAME_OG;
@@ -49,6 +51,17 @@ const jsonLd = {
       about: { "@id": `${GEMGAME_SITE}/gemgame#game` },
       primaryImageOfPage: image,
     },
+    ...clips.map((c) => ({
+      "@type": "VideoObject",
+      "@id": `${canonical}#${c.src.split("/").pop()}`,
+      name: c.name,
+      description: c.description,
+      thumbnailUrl: GEMGAME_SITE + c.poster,
+      contentUrl: GEMGAME_SITE + c.src,
+      uploadDate: "2026-12-23T09:00:00Z",
+      duration: `PT${c.seconds}S`,
+      isPartOf: { "@id": canonical },
+    })),
     ...(crumb
       ? [
           {
