@@ -40,7 +40,17 @@ import { CLIPS } from "../../data/gemgame";
     clip={CLIPS.lightlines}
     label="Lightlines gameplay, no sound. Five pairs of jewels are linked until all 36 tiles are lit."
     caption="Evensong, puzzle 21 of 25. Silent, 7 seconds."
-  />
+    steps="Lightlines clip, step by step"
+  >
+    <p>The board has six rows and six columns. Rows count from the top, columns from the left.</p>
+    <ol>
+      <li>Yellow starts at row 4, column 4. The line goes right one, down two, right one and up one to its match.</li>
+      <li>Purple starts at row 4, column 6. It goes up one and left two.</li>
+      <li>Blue starts at row 6, column 2. It goes left one, up one, right two, down one, right one and up one.</li>
+      <li>Orange starts at row 3, column 3. It goes down one, left two, up one, right one, up one and right three.</li>
+      <li>Red starts at row 2, column 6. It goes up one, left five and down one, which lights the last of the 36 tiles.</li>
+    </ol>
+  </Clip>
 
   <h2>Orbit: tilt the tray</h2>
   <p>
@@ -57,7 +67,21 @@ import { CLIPS } from "../../data/gemgame";
     clip={CLIPS.eclipse}
     label="Eclipse gameplay, no sound. Each swipe moves the jewels on two boards in opposite directions until both clear together."
     caption="Total eclipse, the last of the 20. Silent, 9 seconds."
-  />
+    steps="Eclipse clip, step by step"
+  >
+    <p>
+      The sun board starts with three green and three orange jewels. The moon board has three blue ones. These are the
+      sun board’s moves, and the moon board does the opposite each time.
+    </p>
+    <ol>
+      <li>Up, right, down, left, up. The three green jewels line up and clear.</li>
+      <li>Left, up, right, down. Nothing clears yet, but each board is one swipe from done.</li>
+      <li>
+        Left. The orange jewels line up on the left edge of the sun board, the blue ones line up on the right edge of the
+        moon board, and both clear together.
+      </li>
+    </ol>
+  </Clip>
 
   <h2>Lanterns: turn the light</h2>
   <p>
@@ -75,7 +99,18 @@ import { CLIPS } from "../../data/gemgame";
     clip={CLIPS.stainedGlass}
     label="Stained glass gameplay, no sound. Loose panes are swapped until a picture of a conservatory is whole."
     caption="Daybreak, restored in three swaps. Silent, 7 seconds."
-  />
+    steps="Stained glass clip, step by step"
+  >
+    <p>
+      The picture is a conservatory with a tall arched window and a sunlit stone floor. It has four rows of three panes,
+      and five panes are in the wrong place.
+    </p>
+    <ol>
+      <li>The top middle pane swaps with the right pane in row 2. That puts a stream and flowers back on the right.</li>
+      <li>The top middle pane swaps with the bottom left one. The arched window is now at the top and the lilies are in the corner.</li>
+      <li>The left pane in row 2 swaps with the middle pane in row 3. The floor joins up and the picture is whole.</li>
+    </ol>
+  </Clip>
 
   <h2>Playing these with VoiceOver</h2>
   <p>

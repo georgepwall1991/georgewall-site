@@ -67,6 +67,10 @@ a:hover { color: var(--ink); }
 .shot { width: 100%; max-width: 19rem; justify-self: center; }
 .shot :is(img, video) { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.75rem; }
 .shot figcaption { padding-top: 0.75rem; font-size: 0.95rem; color: var(--soft); }
+.shot details { padding-top: 0.5rem; font-size: 0.95rem; }
+.shot summary { padding-block: 0.5rem; cursor: pointer; }
+.shot ol { padding-left: 1.25rem; }
+.shot li { margin-top: 0.5rem; }
 
 .band { padding-block: clamp(2.5rem, 6vw, 5rem); }
 .prose { display: grid; align-content: start; gap: 1rem; max-width: 62ch; }

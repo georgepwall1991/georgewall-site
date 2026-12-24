@@ -1,12 +1,15 @@
 ---
-/** A short silent gameplay clip. It never autoplays, and loads nothing but its poster until asked. */
+/** A short silent gameplay clip. It never autoplays, and loads nothing but its poster until asked.
+ *  Slot in what happens, step by step, for anyone who can't see it. */
 import type { Clip } from "../../data/gemgame";
 interface Props {
   clip: Clip;
   label: string;
   caption?: string;
+  /** Names the description, so each one is distinct in a list of controls. */
+  steps?: string;
 }
-const { clip, label, caption } = Astro.props;
+const { clip, label, caption, steps } = Astro.props;
 ---
 
 <figure class="shot">
@@ -21,4 +24,12 @@ const { clip, label, caption } = Astro.props;
     playsinline
     preload="none"></video>
   {caption && <figcaption>{caption}</figcaption>}
+  {
+    Astro.slots.has("default") && (
+      <details>
+        <summary>{steps}</summary>
+        <slot />
+      </details>
+    )
+  }
 </figure>
