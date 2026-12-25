@@ -5,7 +5,7 @@ import { GEMGAME_EMAIL } from "../../data/gemgame";
 
 <Guide
   title="A Match 3 Game You Can Play With VoiceOver on iPhone"
-  description="How to play GemGame, a free match 3 for iPhone, with VoiceOver: finding your way round the board, making a swap, rotors, spoken hints, and what to try if you get stuck."
+  description="How to play GemGame, a free match 3 for iPhone, with VoiceOver: finding your way round the board, two ways to swap gems, rotors, spoken hints, and what to try if you get stuck."
   crumb="VoiceOver"
   heading="A match 3 you can play with VoiceOver"
   lead="GemGame is a jewel-swapping puzzle that plays with VoiceOver. Every gem and obstacle has a spoken label, and you hear what each move did. The game has no ads, and speech is in English."
@@ -17,7 +17,23 @@ import { GEMGAME_EMAIL } from "../../data/gemgame";
     <li>Find a gem directly above, below, left or right of it, and double-tap that one to swap them.</li>
     <li>Listen for the result. If the swap makes no match, you’re told why, and it doesn’t cost a move.</li>
   </ol>
-  <p>Double-tap the selected gem again to cancel. Double-tap one further away to select that instead.</p>
+  <p>
+    Gems aren’t dragged or dropped. The two you pick trade places, so they have to be right next to each other. If the
+    second gem is too far away or diagonal, you hear why they didn’t swap, and that gem is selected instead. Double-tap
+    the selected gem again to cancel.
+  </p>
+
+  <h2>Swap without finding the second gem</h2>
+  <p>Since version 2.8.2, each gem has its own swap actions.</p>
+  <ol>
+    <li>Land on the gem you want to move.</li>
+    <li>Swipe up or down with one finger to hear its actions, such as “Swap left with blue gem”.</li>
+    <li>Double-tap when you hear the one you want.</li>
+  </ol>
+  <p>
+    If you don’t hear any actions, turn the VoiceOver rotor to Actions and try again. I haven’t checked these by ear on a
+    real iPhone yet, so tell me if they don’t work for you.
+  </p>
 
   <h2>How to find a match by ear</h2>
   <p>
@@ -37,6 +53,10 @@ import { GEMGAME_EMAIL } from "../../data/gemgame";
     <li><strong>Board status:</strong> tells you the size of the board and what’s in the way.</li>
     <li><strong>Last move:</strong> repeats what your last swap did.</li>
   </ul>
+  <p>
+    One player has told me the Special gems and Obstacles choices don’t show up in their rotor. They should be there when
+    you’re on the board, so I’m looking into it. If yours are missing too, tell me which iPhone and iOS version you have.
+  </p>
 
   <h2>Settings worth knowing</h2>
   <ul>
