@@ -128,11 +128,11 @@ export const PRIVATE_APPS: PrivateApp[] = [
       },
       {
         label: "Support",
-        url: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/support/",
+        url: "https://www.georgewall.uk/gemgame/support",
       },
       {
         label: "Privacy",
-        url: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/privacy/",
+        url: "https://www.georgewall.uk/gemgame/privacy",
       },
       {
         label: "Terms",

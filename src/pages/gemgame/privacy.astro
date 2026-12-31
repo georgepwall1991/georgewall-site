@@ -1,0 +1,135 @@
+---
+/**
+ * GemGame's privacy policy. The app's Settings and App Store Connect link here,
+ * so keep the address. Every statement is about the version on the App Store:
+ * check it against the app's code before changing it, and update the date.
+ */
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL } from "../../data/gemgame";
+---
+
+<Guide
+  title="GemGame Privacy Policy"
+  description="What GemGame for iPhone keeps on your phone, what Apple handles for purchases and Game Center, and what I see when you email me. No ads, tracking or accounts."
+  crumb="Privacy"
+  heading="GemGame privacy policy"
+  lead="GemGame doesn’t send me any data about you or how you play. Your progress stays on your iPhone, and there are no ads, tracking or accounts."
+>
+  <p>
+    Last updated <time datetime="2026-12-31">31 December 2026</time>. GemGame is made by <a href="/">George Wall</a> in
+    the UK. “I” and “me” on this page mean George. Questions are welcome at
+    <a href={`mailto:${GEMGAME_EMAIL}`}>{GEMGAME_EMAIL}</a>.
+  </p>
+
+  <h2>What stays on your iPhone</h2>
+  <p>The game saves these on your phone so it can pick up where you left off:</p>
+  <ul>
+    <li>your levels, scores, stars, streaks, garden, coins, boosters and lives</li>
+    <li>your settings and which tutorials you’ve seen</li>
+    <li>which one-time purchases Apple says you own</li>
+    <li>counts of a few things you’ve done in the game, by day since you first played</li>
+  </ul>
+  <p>
+    The Home Screen and Lock Screen widget reads a small copy of your streak, today’s best score and your lives. That
+    copy stays on the phone too.
+  </p>
+  <p>
+    The day-by-day counts are for playtesting. I only see them if you choose “Export playtest summary” in Settings and
+    send me the result.
+  </p>
+  <p>
+    If you back up your iPhone, your save is part of that backup. Backups are between you and Apple, and I can’t open
+    them.
+  </p>
+
+  <h2>What the game doesn’t collect</h2>
+  <p>
+    GemGame doesn’t ask for your name, age, email address, contacts, photos or location. It has no advertising and
+    doesn’t track you across other apps or websites. That applies to everyone who plays, including children.
+  </p>
+  <p>
+    The app contains a crash-reporting tool called Sentry. It is switched off, so it sends nothing. If I ever wanted to
+    turn it on, I’d update this policy and the App Store privacy label first.
+  </p>
+
+  <h2>Purchases</h2>
+  <p>
+    Coin packs and the Complete Collection are sold through Apple’s App Store, as were the chapter passes and Hard Mode
+    Pack in older versions. Apple takes the payment. I never see your name, card or Apple account. Apple tells the game
+    on your phone what you own, and gives me sales totals that don’t identify you.
+  </p>
+
+  <h2>Game Center</h2>
+  <p>
+    Game Center is Apple’s service for leaderboards and achievements, and it’s optional. If you’re signed in, GemGame
+    sends Apple your total stars, highest level, best level score, Daily Star and Relic Run scores, Weekend Gauntlet
+    stages and achievement progress. Other players can see your Game Center nickname beside your scores, depending on
+    your Game Center privacy settings. If you’re signed out, nothing is sent.
+  </p>
+
+  <h2>Notifications</h2>
+  <p>
+    Reminders about lives, the daily reward, Daily Star, Relic Run and the season are set by the game on your own phone.
+    No server is involved, and nobody is told whether you open them. You can switch off each one in GemGame’s Settings,
+    or all of them in your iPhone’s Settings.
+  </p>
+
+  <h2>Motion</h2>
+  <p>
+    The home screen uses your phone’s tilt to move the background slightly. The readings are used as they arrive and
+    aren’t saved or sent. Turning on Reduce Motion stops this.
+  </p>
+
+  <h2>Sharing a score</h2>
+  <p>
+    Nothing is shared unless you tap a share button. You then pick the app and the person, and GemGame hands over a
+    picture of your result with a short message. A Daily Star link includes the number of that day’s board, and nothing
+    about you.
+  </p>
+
+  <h2>What Apple passes on to me</h2>
+  <p>
+    If you’ve chosen to share analytics with app developers in your iPhone’s settings, Apple may give me crash reports
+    and usage totals. They don’t tell me who you are. If you write an App Store review, I see the nickname and text
+    that everyone sees.
+  </p>
+  <p>
+    If you test early versions through TestFlight, Apple also shows me your tester details, such as the email address
+    you were invited with, along with your feedback, crash reports and how much you’ve used the test version.
+  </p>
+
+  <h2>When you email me</h2>
+  <p>
+    I get your email address and whatever you put in the message. I use them to answer you and fix the problem, which is
+    my legitimate interest in supporting the game. My email is provided by Apple’s iCloud, which may store it outside
+    the UK. I don’t add you to a mailing list or pass your details on to anyone else. I keep messages while they’re
+    useful for following up a problem, and I’ll delete yours if you ask.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    These pages use Vercel Web Analytics to count visits. It records the page, the site you came from, your rough
+    location, and your browser and device type. It doesn’t use cookies, and I can’t see who you are.
+  </p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Reset Progress, in GemGame’s Settings, clears your save. It can’t be undone.</li>
+    <li>Deleting GemGame removes everything it stored on your phone. Copies may remain in your own backups.</li>
+    <li>Scores already sent to Game Center are held by Apple, and you manage them through your Apple account.</li>
+    <li>
+      You can ask me for a copy of anything I hold about you, or ask me to correct or delete it. In practice that means
+      emails and TestFlight details.
+    </li>
+    <li>
+      If you’re unhappy with how I’ve handled your data, you can complain to the UK’s
+      <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a> or your own country’s regulator.
+    </li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If the game starts handling data differently, I’ll change this page and the date at the top. For help with the game
+    itself, go to <a href="/gemgame/support">GemGame support</a>.
+  </p>
+</Guide>
