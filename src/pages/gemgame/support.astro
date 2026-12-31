@@ -1,0 +1,120 @@
+---
+/**
+ * GemGame's support page. The app's Settings and App Store Connect link here,
+ * so keep the address.
+ */
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL } from "../../data/gemgame";
+const mail = `mailto:${GEMGAME_EMAIL}?subject=GemGame%20support`;
+---
+
+<Guide
+  title="GemGame Support: Purchases, Progress and Bugs"
+  description="Help with GemGame for iPhone: restore the Complete Collection, find missing coins, move to a new phone, turn off reminders, or email the developer about a bug."
+  crumb="Support"
+  heading="GemGame support"
+  lead="Most fixes are below. If yours isn’t, email me. I’m George, I make GemGame on my own, and your message comes straight to me."
+>
+  <h2>Email me</h2>
+  <p>Write to <a href={mail}>{GEMGAME_EMAIL}</a>. For a bug, these details help me find it:</p>
+  <ul>
+    <li>your GemGame version, shown under About in the game’s Settings</li>
+    <li>your iPhone model and iOS version</li>
+    <li>the level or screen you were on, and what happened</li>
+    <li>a screenshot or screen recording, if you can</li>
+  </ul>
+  <p>Please don’t send passwords or card details. I never need them.</p>
+
+  <h2>Purchases</h2>
+  <dl class="faq">
+    <div>
+      <dt>How do I restore the Complete Collection?</dt>
+      <dd>
+        In GemGame, open Settings and tap Restore Purchases under Purchases & Support. You need to be online and signed in
+        with the Apple account you bought it with.
+      </dd>
+    </div>
+    <div>
+      <dt>I bought a chapter pass or the Hard Mode Pack. Is it lost?</dt>
+      <dd>
+        No. Any chapter pass or the Hard Mode Pack now unlocks the whole Complete Collection at no extra cost. Tap Restore
+        Purchases if it hasn’t appeared.
+      </dd>
+    </div>
+    <div>
+      <dt>My coins didn’t arrive.</dt>
+      <dd>
+        Close GemGame, then open it again while you’re online, so the App Store can deliver a purchase that’s still
+        waiting. If a parent or guardian has to approve purchases, coins arrive after they do. If they’re still missing,
+        email me the date and the coin pack.
+      </dd>
+    </div>
+    <div>
+      <dt>Can I restore coins?</dt>
+      <dd>
+        No. Coins are spent as you play, so Apple doesn’t let apps restore them. They’re stored on your phone with the
+        rest of your progress.
+      </dd>
+    </div>
+    <div>
+      <dt>How do I get a refund?</dt>
+      <dd>
+        Apple takes the payment and decides refunds. Ask at
+        <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.
+      </dd>
+    </div>
+  </dl>
+
+  <h2>Progress</h2>
+  <dl class="faq">
+    <div>
+      <dt>How do I move to a new iPhone?</dt>
+      <dd>
+        Progress is stored on the phone, not in a GemGame account. Set up the new phone from a backup of the old one, or
+        transfer directly between them, and check your levels are there before you erase the old phone. Installing
+        GemGame fresh and tapping Restore Purchases brings back what you bought, but not your levels or coins.
+      </dd>
+    </div>
+    <div>
+      <dt>What does deleting the app do?</dt>
+      <dd>It deletes your save, including any coins. If something’s wrong, email me before you delete it.</dd>
+    </div>
+    <div>
+      <dt>What does Reset Progress do?</dt>
+      <dd>
+        It starts the game again from level 1 and clears your levels, stars, garden and coins, including coins you bought.
+        The Complete Collection stays yours. There’s no undo.
+      </dd>
+    </div>
+  </dl>
+
+  <h2>Reminders and Game Center</h2>
+  <dl class="faq">
+    <div>
+      <dt>How do I turn off notifications?</dt>
+      <dd>
+        Each reminder has its own switch under Reminders in GemGame’s Settings. To stop them all, open your iPhone’s
+        Settings, find GemGame and turn off notifications.
+      </dd>
+    </div>
+    <div>
+      <dt>Why aren’t my scores on the leaderboard?</dt>
+      <dd>
+        Check that you’re online and signed in to Game Center in your iPhone’s Settings. Then finish another level or
+        daily board to send a new score.
+      </dd>
+    </div>
+  </dl>
+
+  <h2>Playing with VoiceOver</h2>
+  <p>
+    <a href="/gemgame/voiceover">The VoiceOver guide</a> covers your first swap, the rotor and problems I already know
+    about. If something is read out wrongly or not at all, tell me what you heard and where you were.
+  </p>
+
+  <h2>More help</h2>
+  <p>
+    <a href="/gemgame/faq">The FAQ</a> answers questions about lives, stars and playing offline.
+    <a href="/gemgame/privacy">The privacy policy</a> explains what stays on your phone.
+  </p>
+</Guide>
