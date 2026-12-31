@@ -28,7 +28,7 @@ This site covers the software I have built: production systems, Roslyn analysers
   - [Offline play](https://www.georgewall.uk/gemgame/offline): What works without Wi-Fi and what needs a connection.
   - [Playing with VoiceOver](https://www.georgewall.uk/gemgame/voiceover): First swap, rotors, spoken hints and troubleshooting for blind players.
   - [FAQ](https://www.georgewall.uk/gemgame/faq) and [press kit](https://www.georgewall.uk/gemgame/press)
-  - [Support](https://www.georgewall.uk/gemgame/support) and [privacy policy](https://www.georgewall.uk/gemgame/privacy)
+  - [Support](https://www.georgewall.uk/gemgame/support), [privacy policy](https://www.georgewall.uk/gemgame/privacy) and [terms](https://www.georgewall.uk/gemgame/terms)
 - [Fleet Commander](https://apps.apple.com/gb/app/fleet-commander/id6760207805): Solo tactical space roguelite for iPhone and iPad, built around Frontier Runs: branching routes, rival commanders, module builds and push-or-extract decisions.
 
 ## Ventures

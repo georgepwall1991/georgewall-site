@@ -1,0 +1,97 @@
+---
+/**
+ * GemGame's terms. They sit beside Apple's standard licence for App Store apps,
+ * so keep them to what's specific to this game, and true of the live version.
+ */
+import Guide from "../../components/gemgame/Guide.astro";
+import { GEMGAME_EMAIL } from "../../data/gemgame";
+---
+
+<Guide
+  title="GemGame Terms of Use"
+  description="The terms for playing GemGame on iPhone: your licence from Apple, what coin packs and the Complete Collection give you, refunds, saved progress and updates."
+  crumb="Terms"
+  heading="GemGame terms of use"
+  lead="GemGame is free to play, with optional one-time purchases through Apple. These terms explain what you’re buying and what to expect from the game."
+>
+  <p>
+    Last updated <time datetime="2026-12-31">31 December 2026</time>. GemGame is made by <a href="/">George Wall</a> in
+    the UK. “I” and “me” on this page mean George.
+  </p>
+
+  <h2>Your licence</h2>
+  <p>
+    You get GemGame under
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s standard licence for App Store apps</a>,
+    which is an agreement between you and me. This page adds the details that are particular to GemGame.
+  </p>
+  <p>
+    You can play it for your own enjoyment on the iPhones you own or control. Please don’t copy, resell or redistribute
+    the game or its artwork and sound, except where the law allows it.
+  </p>
+
+  <h2>Purchases</h2>
+  <p>You can finish the campaign without paying. There are two kinds of optional purchase, and no subscription:</p>
+  <ul>
+    <li>
+      <strong>Complete Collection.</strong> You buy it once. It opens five premium reward tracks, whose rewards you earn
+      by playing, and 50 Hard Mode puzzles. Restore Purchases brings it back if you reinstall the game.
+    </li>
+    <li>
+      <strong>Coin packs.</strong> Coins buy things like hints, boosters and life refills. They’re used up as you spend
+      them, and they can’t be restored.
+    </li>
+  </ul>
+  <p>
+    If you bought a chapter pass or the Hard Mode Pack in an older version, you get the Complete Collection at no extra
+    cost.
+  </p>
+  <p>
+    Apple shows you the price before you buy, and takes the payment. If someone else’s account pays, ask them first.
+  </p>
+
+  <h2>Coins</h2>
+  <p>
+    Coins only work inside GemGame. They have no cash value, and you can’t sell them or send them to another player.
+    They’re saved on your phone with your progress, so deleting the game or using Reset Progress removes them, including
+    any you bought.
+  </p>
+
+  <h2>Refunds</h2>
+  <p>
+    Apple handles refunds, and you can ask for one at
+    <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. If the Complete Collection is refunded, the
+    game stops giving access to it. If something you bought doesn’t work, <a href="/gemgame/support">tell me</a> as well
+    and I’ll try to fix it.
+  </p>
+
+  <h2>Your progress</h2>
+  <p>
+    Your save is kept on your iPhone, and I don’t have a copy. Back up your phone if you want to keep it.
+    <a href="/gemgame/support">The support page</a> explains how to move to a new one.
+  </p>
+
+  <h2>Updates</h2>
+  <p>
+    I update GemGame to fix problems and add to it. An update can change levels, rewards, coin costs or features, and
+    some events run only for the dates shown. I can’t promise the game will never have a fault or be available forever.
+  </p>
+
+  <h2>Game Center</h2>
+  <p>
+    Leaderboards and achievements run on Apple’s Game Center, under Apple’s own terms. You don’t need it to play.
+  </p>
+
+  <h2>Your legal rights</h2>
+  <p>
+    The law where you live may give you rights when you buy digital content, such as a repair or refund if it’s faulty.
+    Nothing on this page takes those away.
+  </p>
+
+  <h2>Privacy, changes and questions</h2>
+  <p>
+    <a href="/gemgame/privacy">The privacy policy</a> explains what stays on your phone. If these terms change, I’ll
+    update this page and the date at the top. For anything else, email
+    <a href={`mailto:${GEMGAME_EMAIL}`}>{GEMGAME_EMAIL}</a>.
+  </p>
+</Guide>

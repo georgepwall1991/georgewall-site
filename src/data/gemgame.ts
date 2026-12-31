@@ -10,9 +10,6 @@ export const GEMGAME_NAME = "GemGame: Cozy Match 3 Puzzle";
 export const GEMGAME_EMAIL = "georgewall1991@icloud.com";
 /** No country in the path: Apple sends each visitor to their own storefront. */
 export const GEMGAME_STORE = "https://apps.apple.com/app/id6761720994";
-/** The old site, which still serves the terms and the pages behind older app versions' links. */
-export const GEMGAME_POLICIES =
-  "https://georgepwall1991.github.io/fleet-commander-site/gemgame";
 export const GEMGAME_OG = "/og/gemgame-v1.jpg";
 
 export interface Shot {

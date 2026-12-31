@@ -136,7 +136,7 @@ export const PRIVATE_APPS: PrivateApp[] = [
       },
       {
         label: "Terms",
-        url: "https://georgepwall1991.github.io/fleet-commander-site/gemgame/terms/",
+        url: "https://www.georgewall.uk/gemgame/terms",
       },
     ],
     icon: "/apps/gemgame/icon.webp",
